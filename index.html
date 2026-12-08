@@ -196,6 +196,8 @@ footer .inner { grid-column: plate-start / plate-end; display: flex; flex-wrap: 
 footer .inner a { color: var(--ink-2); text-decoration: none; }
 footer .inner a:hover { color: var(--coral); }
 footer .inner .end { margin-left: auto; }
+footer .badges { grid-column: plate-start / plate-end; margin-bottom: 18px; }
+footer .badges a { display: inline-block; line-height: 0; }
 
 /* ---------- Narrow ---------- */
 @media (max-width: 960px) {
@@ -572,6 +574,9 @@ footer .inner .end { margin-left: auto; }
 </main>
 
 <footer class="leaf">
+  <div class="badges">
+    <a href="https://ipip.fyi/apps/coral?ref=badge"><img src="https://ipip.fyi/badge/coral.svg?theme=dark" alt="Coral on iPip" width="220" height="56"></a>
+  </div>
   <div class="inner">
     <a href="help/">Help</a>
     <a href="privacy.html">Privacy</a>
