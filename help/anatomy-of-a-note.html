@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a note — Coral Help</title>
+<meta name="description" content="One Coral note, built part by part: title, home, properties, writing, tasks, checklists, links and tags, pages, blocks, and what's connected.">
+<meta property="og:title" content="Anatomy of a note">
+<meta property="og:description" content="One Coral note, built part by part: title, home, properties, writing, tasks, checklists, links and tags, pages, blocks, and what's connected.">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* VOICE everyday reference, calm, Coral's own look
+   IDEA a guided build: one made-up meeting note assembles itself part by part, each part labelled in the margin; can be shown whole
+   COLOUR the map's palette; one colour per part, carried from the legend to the margin label */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#17181a);--ink:light-dark(#1d2321,#e8e8e4);--mute:light-dark(#5d6663,#a3a8a5);--rule:light-dark(#e2e4df,#34363a);--card:light-dark(#ffffff,#222427);--edge:light-dark(#d5d8d2,#414448);--paper:light-dark(#f3f3ef,#1d1f22);
+--area:light-dark(#7442b0,#c19af0);--areabg:light-dark(#f2ecf9,#261f30);--areaedge:light-dark(#d4c1ea,#4f3f66);
+--goal:light-dark(#b0640a,#f0b04a);--proj:light-dark(#2a66c9,#86acf5);--habit:light-dark(#2b8549,#72cf92);--note:light-dark(#3c4643,#c9cdca);
+--task:light-dark(#d9482f,#ff7a63);--check:light-dark(#6b7571,#a3a8a5);--jour:light-dark(#3b6d97,#82b3dc);--tag:light-dark(#a33b88,#e78dd0);
+--teal:light-dark(#22756c,#5fc2b4);--tealbg:light-dark(#e5f1ee,#1b2d2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "New York",ui-serif,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{margin:0 0 16px;max-width:62em;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.cap{flex:1 1 420px;min-height:52px}
+.cap .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cap h3{font:600 21px/1.15 "New York",ui-serif,Georgia,serif;margin:0 0 2px}
+.cap p{margin:0;font-size:15px;color:var(--mute);max-width:62em}
+.ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button{font:500 14px/1 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:10px;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.pri{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.dots{display:flex;gap:4px;align-items:center;padding:0 4px}
+.dots button{min-width:0;min-height:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--rule);border:0}
+.dots button[aria-current=step]{background:var(--teal);width:22px;border-radius:6px}
+.dots button.done{background:color-mix(in srgb,var(--teal) 45%,var(--rule))}
+.whole .cap,.whole .dots,.whole .stepbtn,.whole .reef{display:none}
+.kinds{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.kinds li{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 10px 11px;display:flex;flex-direction:column;gap:4px;transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.3,.4,1),border-color .4s}
+.guided .kinds li{opacity:.38}
+.kinds li{cursor:pointer;position:relative}
+.kinds li:hover{border-color:currentColor;opacity:1}
+.kinds li:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.kinds li.sel{opacity:1;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.info{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px 18px 18px;margin:-10px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.info[hidden]{display:none}
+.info header{display:flex;align-items:center;gap:12px;grid-column:1}
+.info header .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 13%,transparent)}
+.info header svg{width:22px;height:22px}
+.info h3{font:600 24px/1.1 "New York",ui-serif,Georgia,serif;margin:0;color:var(--ink)}
+.info .x{grid-column:2;grid-row:1;align-self:start}
+.info .cols{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin-top:10px}
+.info h4{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 3px}
+.info p,.info li{font-size:15px;line-height:1.45;margin:0}
+.info ul{margin:0;padding-left:1.1em}
+.info kbd{font:500 13px/1 -apple-system,system-ui;background:var(--paper);border:1px solid var(--edge);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.focus .map [data-step]{opacity:.16;transition:opacity .35s ease}
+.focus .map [data-step].hit{opacity:1}
+@media(max-width:860px){.info .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.info .cols{grid-template-columns:minmax(0,1fr)}}
+.guided .kinds li.on{opacity:1;border-color:currentColor;transform:translateY(-3px)}
+.guided .kinds li.met{opacity:.8}
+.kinds .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 13%,transparent)}
+.kinds svg{width:20px;height:20px}
+.kinds b{font-weight:600;font-size:15px;color:var(--ink)}
+.kinds span{font-size:13px;line-height:1.3;color:var(--mute)}
+.wrap{position:relative}
+.wrap>h1,.wrap>.lede{position:relative;z-index:1}
+.chart{position:absolute;right:max(4vw,16px);top:0;width:min(600px,55%);height:230px;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 95%);mask-image:linear-gradient(to left,#000 35%,transparent 95%)}
+.chart path{fill:none;stroke:color-mix(in srgb,var(--jour) 30%,transparent);stroke-width:1}
+.chart text{fill:color-mix(in srgb,var(--jour) 60%,transparent);font:italic 13px "New York",ui-serif,Georgia,serif}
+.reef{flex:none;width:64px;height:64px;margin:-4px 0 -4px -2px}
+.reef .br{fill:none;stroke:var(--task);stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1) var(--d,0s)}
+.reef .br.off{stroke-dashoffset:1;transition:none}
+.reef .po{fill:color-mix(in srgb,var(--task) 55%,var(--card));transform-box:fill-box;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,1.6,.4,1) .7s,opacity .4s .7s}
+.reef .po.off{transform:scale(0);opacity:0;transition:none}
+.ripple{fill:none;stroke-width:2;pointer-events:none}
+
+.sym{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{color:var(--mute);font-size:13px;margin:6px 0 26px}
+h2{font:600 26px/1.1 "New York",ui-serif,Georgia,serif;letter-spacing:-.01em;margin:0 0 12px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin:0;padding:0;list-style:none}
+.rules li{border-top:1px solid var(--rule);padding-top:10px}
+.rules b{display:block;font-weight:600;margin-bottom:2px}
+.rules span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.cap{flex-basis:100%}}
+.kinds{grid-template-columns:repeat(10,minmax(0,1fr))}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start;position:relative}
+.page{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:26px 30px 30px;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 6%,transparent)}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 18px;position:relative;transform-origin:30% 50%;transition:opacity .55s ease,transform .75s cubic-bezier(.2,1.35,.4,1)}
+.row+.row{margin-top:10px}
+.lab{justify-self:end;align-self:start;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--c);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lab::after{content:"";width:14px;height:1.5px;background:currentColor;opacity:.6}
+.body{border-left:2px solid color-mix(in srgb,var(--c) 30%,transparent);padding-left:16px}
+.guided .row.off,.guided .side.off{opacity:0;transform:translateY(10px) scale(.98)}
+.focus .row,.focus .side{opacity:.16;transition:opacity .35s ease}
+.focus .row.hit,.focus .side.hit{opacity:1}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;color:var(--mute);padding-top:3px}
+.crumb .a{color:var(--area);font-weight:600}.crumb .p{color:var(--proj);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--edge);border-radius:7px;padding:1px 8px;font-size:12.5px;color:var(--mute);background:var(--paper)}
+.chip svg{width:14px;height:14px}
+.title{font:600 34px/1.1 "New York",ui-serif,Georgia,serif;letter-spacing:-.015em;margin:0}
+.props{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:13px;background:var(--paper);border:1px solid var(--edge);color:var(--ink);white-space:nowrap}
+.pill i{font-style:normal;color:var(--mute)}
+.pill.tag{color:var(--tag);background:color-mix(in srgb,var(--tag) 10%,transparent);border-color:transparent}
+.pill.add{color:var(--mute);background:none;border-style:dashed}
+.doc h4{font:600 21px/1.2 "New York",ui-serif,Georgia,serif;margin:2px 0 6px}
+.doc p{margin:0 0 6px;font-size:16px}
+.doc ul{margin:0;padding-left:1.2em}
+.doc li{margin:2px 0}
+mark{background:color-mix(in srgb,var(--goal) 26%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:16px;margin:3px 0}
+.ring{width:16px;height:16px;border-radius:50%;border:2px solid var(--task);flex:none}
+.box{width:15px;height:15px;border-radius:4px;border:1.6px solid var(--check);flex:none;display:grid;place-items:center}
+.box.done{background:var(--check)}
+.box.done::after{content:"";width:7px;height:4px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.struck{color:var(--mute);text-decoration:line-through}
+.tp{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
+.tp.d{color:var(--task);background:color-mix(in srgb,var(--task) 12%,transparent)}
+.tp.p{color:var(--proj);background:color-mix(in srgb,var(--proj) 13%,transparent)}
+.tp.r{color:var(--goal);background:color-mix(in srgb,var(--goal) 15%,transparent)}
+.wl{color:var(--tag);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--tag) 45%,transparent);text-underline-offset:3px}
+.ht{color:var(--tag);font-weight:500}
+.sub{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--proj);font-weight:500;border:1px solid var(--edge);border-radius:10px;padding:8px 12px;margin:3px 0;background:var(--paper)}
+.sub svg{width:18px;height:18px}
+.sub small{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
+.callout{display:flex;gap:10px;background:color-mix(in srgb,var(--goal) 11%,transparent);border-radius:10px;padding:10px 12px;font-size:15.5px;margin:0 0 10px}
+.callout b{color:var(--goal)}
+.blocks2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--rule);padding:5px 8px;text-align:left}
+th{background:var(--paper);font-weight:600;font-size:13px}
+.pic{border-radius:10px;min-height:96px;background:linear-gradient(160deg,color-mix(in srgb,var(--jour) 55%,var(--card)),color-mix(in srgb,var(--teal) 45%,var(--card)) 60%,color-mix(in srgb,var(--goal) 35%,var(--card)));position:relative;overflow:hidden}
+.pic::before{content:"";position:absolute;left:18%;bottom:-22%;width:62%;height:70%;border-radius:50% 50% 0 0;background:color-mix(in srgb,var(--card) 35%,transparent)}
+.pic span{position:absolute;left:8px;bottom:6px;font-size:12px;color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.side{--c:var(--jour);background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:16px 16px 18px;position:sticky;top:120px;transition:opacity .55s ease,transform .75s cubic-bezier(.2,1.35,.4,1)}
+.side .lab{justify-self:start;margin:0 0 8px}
+.side .lab::after{display:none}
+.side h5{font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 4px;letter-spacing:.03em;text-transform:uppercase}
+.side .it{display:flex;align-items:center;gap:7px;font-size:14px;padding:3px 0}
+.side .it svg{width:15px;height:15px;flex:none;color:var(--mute)}
+.side .n{margin-left:auto;font-size:12px;color:var(--mute)}
+.burst{position:absolute;border:2px solid var(--c);border-radius:14px;pointer-events:none}
+.swipe{display:none}
+@media(max-width:1080px){.kinds{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:640px){.page{padding:18px 16px 20px}.row{grid-template-columns:minmax(0,1fr)}.lab{justify-self:start;margin:0 0 3px}.lab::after{display:none}.body{padding-left:12px}.title{font-size:28px}.blocks2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.chart{display:none}}
+@media(prefers-reduced-motion:reduce){.row,.side{transition:opacity .3s ease}.guided .row.off,.guided .side.off{transform:none}}
+@media print{@page{size:A4 portrait;margin:10mm}:root{color-scheme:light}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}.bar,.chart{display:none}.guided .row.off,.guided .side.off{opacity:1;transform:none}.guided .kinds li{opacity:1;transform:none}.wrap{padding:0;max-width:none}.kinds{grid-template-columns:repeat(5,1fr)}.side{position:static}}
+
+.site-nav,.site-foot{background:#0D1920;color:#7A8E9A;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.site-nav{padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.site-nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.site-nav .word{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#EDE8E3}
+.site-nav .back,.site-foot a{font-size:13px;color:#7A8E9A;text-decoration:none}
+.site-nav .back:hover,.site-foot a:hover{color:#EDE8E3}
+.site-foot{padding:32px 24px;text-align:center;font-size:13px;margin-top:40px}
+.site-foot a{text-decoration:underline}
+@media print{.site-nav,.site-foot{display:none}}
+</style>
+</head>
+<body class="guided">
+<nav class="site-nav">
+  <a class="brand" href="../index.html">
+    <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="5.5" fill="#CC4638"/>
+      <line x1="22" y1="16.5" x2="22" y2="7" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="5.5" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="22" y1="27.5" x2="22" y2="37" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="38.5" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="16.5" y1="22" x2="7" y2="22" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="5.5" cy="22" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="27.5" y1="22" x2="37" y2="22" stroke="#2B7A8A" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="38.5" cy="22" r="2.5" fill="#2B7A8A" fill-opacity="0.7"/>
+    </svg>
+    <span class="word">Coral</span>
+  </a>
+  <a class="back" href="index.html">← Help</a>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-title" viewBox="0 0 24 24"><g class="sym"><path d="M5 6h14M12 6v13M9 19h6"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g class="sym"><path d="M3.5 6.5h6l2 2.2h9v10.8h-17z"/></g></symbol>
+  <symbol id="i-props" viewBox="0 0 24 24"><g class="sym"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><g class="sym"><path d="M5 6h14M5 10h14M5 14h14M5 18h9"/></g></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="12" r="8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g class="sym"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5.2"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g class="sym"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></g></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><g class="sym"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 13.5l2.5 2.5 2.5-2.5"/></g></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><g class="sym"><rect x="4" y="4" width="16" height="6" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></g></symbol>
+  <symbol id="i-conn" viewBox="0 0 24 24"><g class="sym"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></g></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><g class="sym"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></g></symbol>
+</svg>
+<div class="wrap">
+<svg class="chart" id="chart" viewBox="0 0 600 230" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+<h1>Anatomy of a note</h1>
+<p class="lede">Everything you write in Coral is a <b>note</b>: a title, a place it lives, and lines. Some lines are just words. Some are <b>tasks</b> that travel, <b>links</b> to other notes, or whole <b>pages</b> of their own. Watch one meeting note come together, part by part.</p>
+
+<div class="bar" id="bar">
+  <svg class="reef" id="reef" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <div class="cap" aria-live="polite"><div class="n" id="capn">Step 1 of 11</div><h3 id="capt"></h3><p id="capp"></p></div>
+  <div class="ctl">
+    <button class="stepbtn" id="prev" aria-label="Previous step">‹</button>
+    <button class="stepbtn pri" id="play" aria-label="Pause">Pause</button>
+    <button class="stepbtn" id="next" aria-label="Next step">›</button>
+    <div class="dots" id="dots" role="group" aria-label="Steps"></div>
+    <button id="mode" aria-pressed="false">Show everything</button>
+  </div>
+</div>
+
+<ul class="kinds" id="kinds">
+  <li data-k="title" style="color:var(--note)"><i class="ic"><svg><use href="#i-title"/></svg></i><b>Title</b><span>Its name everywhere</span></li>
+  <li data-k="home" style="color:var(--area)"><i class="ic"><svg><use href="#i-home"/></svg></i><b>Home</b><span>Its area and project</span></li>
+  <li data-k="props" style="color:var(--teal)"><i class="ic"><svg><use href="#i-props"/></svg></i><b>Properties</b><span>Tags and your own facts</span></li>
+  <li data-k="text" style="color:var(--note)"><i class="ic"><svg><use href="#i-text"/></svg></i><b>Writing</b><span>Headings, lists, words</span></li>
+  <li data-k="task" style="color:var(--task)"><i class="ic"><svg><use href="#i-task"/></svg></i><b>Task</b><span>A line that travels</span></li>
+  <li data-k="check" style="color:var(--check)"><i class="ic"><svg><use href="#i-check"/></svg></i><b>Checklist</b><span>A box that stays</span></li>
+  <li data-k="link" style="color:var(--tag)"><i class="ic"><svg><use href="#i-link"/></svg></i><b>Links &amp; tags</b><span>Threads to other notes</span></li>
+  <li data-k="page" style="color:var(--proj)"><i class="ic"><svg><use href="#i-page"/></svg></i><b>Page</b><span>A line that opens</span></li>
+  <li data-k="blocks" style="color:var(--goal)"><i class="ic"><svg><use href="#i-blocks"/></svg></i><b>Blocks</b><span>Callouts, tables, pictures</span></li>
+  <li data-k="conn" style="color:var(--jour)"><i class="ic"><svg><use href="#i-conn"/></svg></i><b>Connected</b><span>What points here</span></li>
+</ul>
+<section class="info" id="info" hidden aria-live="polite">
+  <header id="infohead"></header>
+  <button class="x" id="infox" aria-label="Close details">Close</button>
+  <div class="cols" id="infocols"></div>
+</section>
+
+<div class="stage" id="stage">
+<article class="page doc">
+  <div class="row" data-step="2" data-k="home" style="--c:var(--area)"><span class="lab">Home</span><div class="body crumb">
+    <span class="a">WORK</span> › <span class="p">WEBSITE REDESIGN</span> · <span>NOTE</span>
+  </div></div>
+  <div class="row" data-step="1" data-k="title" style="--c:var(--note)"><span class="lab">Title</span><div class="body"><h2 class="title">Kickoff notes</h2></div></div>
+  <div class="row" data-step="3" data-k="props" style="--c:var(--teal)"><span class="lab">Properties</span><div class="body props">
+    <span class="pill tag">#design</span>
+    <span class="pill"><i>Status</i> In progress</span>
+    <span class="pill"><i>Met</i> Mon 7 Dec</span>
+    <span class="pill"><i>Budget</i> 12,000</span>
+    <span class="pill add">+ Property</span>
+  </div></div>
+  <div class="row" data-step="4" data-k="text" style="--c:var(--note)"><span class="lab">Writing</span><div class="body">
+    <h4>What we agreed</h4>
+    <p>Scope is the <b>home page, pricing and the blog</b>. <mark>Launch in two phases</mark>, the first before the spring campaign.</p>
+    <ul><li>Keep the current logo for now</li><li>New photography for the home page</li></ul>
+  </div></div>
+  <div class="row" data-step="5" data-k="task" style="--c:var(--task)"><span class="lab">Tasks</span><div class="body">
+    <div class="line"><span class="ring"></span>Send the proposal <span class="tp d">Fri</span><span class="tp p">Website redesign</span><span class="tp r">P1</span></div>
+    <div class="line"><span class="ring"></span>Book the photographer <span class="tp d">Mon</span></div>
+  </div></div>
+  <div class="row" data-step="6" data-k="check" style="--c:var(--check)"><span class="lab">Checklist</span><div class="body">
+    <div class="line"><span class="box done"></span><span class="struck">Share the meeting slides</span></div>
+    <div class="line"><span class="box"></span>Book a room for the review</div>
+  </div></div>
+  <div class="row" data-step="7" data-k="link" style="--c:var(--tag)"><span class="lab">Links &amp; tags</span><div class="body">
+    <p>Colours and type follow the <span class="wl">Brand guide</span>; questions go to the <span class="wl">Launch version 2</span> goal. <span class="ht">#design</span></p>
+  </div></div>
+  <div class="row" data-step="8" data-k="page" style="--c:var(--proj)"><span class="lab">Page</span><div class="body">
+    <div class="sub"><svg><use href="#i-page"/></svg>Home page sketches <small>3 lines · opens as its own note ›</small></div>
+  </div></div>
+  <div class="row" data-step="9" data-k="blocks" style="--c:var(--goal)"><span class="lab">Blocks</span><div class="body">
+    <div class="callout"><span aria-hidden="true">💡</span><span><b>Decision.</b> Pricing goes live with phase one; the blog follows in phase two.</span></div>
+    <div class="blocks2">
+      <table><thead><tr><th>Phase</th><th>Pages</th><th>By</th></tr></thead><tbody><tr><td>One</td><td>Home, pricing</td><td>Mar 6</td></tr><tr><td>Two</td><td>Blog</td><td>Mar 20</td></tr></tbody></table>
+      <div class="pic" role="img" aria-label="A picture in the note: a moodboard"><span>moodboard.jpg</span></div>
+    </div>
+  </div></div>
+</article>
+<aside class="side" data-step="10" data-k="conn" aria-label="Connected">
+  <span class="lab"><svg width="15" height="15"><use href="#i-conn"/></svg>Connected</span>
+  <h5>Tasks in this note</h5>
+  <div class="it"><svg><use href="#i-task"/></svg>Send the proposal<span class="n">Fri</span></div>
+  <div class="it"><svg><use href="#i-task"/></svg>Book the photographer</div>
+  <h5>Links here</h5>
+  <div class="it"><svg><use href="#i-page"/></svg>Weekly review · Week 50</div>
+  <h5>Links from here</h5>
+  <div class="it"><svg><use href="#i-page"/></svg>Brand guide</div>
+  <div class="it"><svg><use href="#i-link"/></svg>Launch version 2</div>
+  <h5>Also in Website redesign</h5>
+  <div class="it"><svg><use href="#i-page"/></svg>Sitemap</div>
+  <div class="it"><svg><use href="#i-page"/></svg>Launch checklist</div>
+</aside>
+</div>
+<p class="note">The example is made up.</p>
+
+<h2>Rules worth knowing</h2>
+<ul class="rules">
+  <li><b>A note is just lines</b><span>Every heading, task, picture and page in a note is a line you can move, indent, fold or turn into something else.</span></li>
+  <li><b>Tasks travel, the line stays</b><span>A task shows up in Today, Tasks and the Planner, but it lives in this note. Tick it anywhere and it's ticked here.</span></li>
+  <li><b>A page is a whole note</b><span>A line turned into a page has its own title, lines and pages. Its line in the parent opens it.</span></li>
+  <li><b>Links work both ways</b><span>Link to a note and that note lists this one under Links here. Nothing to set up.</span></li>
+  <li><b>Home is where it's filed</b><span>A note lives in one folder and can be filed to a project or an area, which then lists it in its Resources tab.</span></li>
+  <li><b>Typing is enough</b><span>Markdown at the start of a line, a slash for anything else. The keyboard never has to leave the note.</span></li>
+</ul>
+</div>
+<script>
+{
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (parent, tag, attrs, text) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    parent.appendChild(n);
+    return n;
+  };
+  const steps = [
+    { t: "Give it a title", p: "A note starts with its name. It's what you see in Notes, in search, and in every link to it.", k: ["title"] },
+    { t: "It lives somewhere", p: "Above the title, the area and project the note is filed to. Each step opens its page.", k: ["home"] },
+    { t: "Add properties", p: "One quiet row under the title: tags, and facts of your own like a status, a date or a number.", k: ["props"] },
+    { t: "Write", p: "Headings, lists, bold and highlight. Type # for a heading or - for a list at the start of a line.", k: ["text"] },
+    { t: "Turn lines into tasks", p: "Type [ ] at the start of a line. A day, project or priority typed in its title becomes a fact on the task.", k: ["task"] },
+    { t: "Or a checklist", p: "A box that stays in this note. Good for steps that don't need a day of their own.", k: ["check"] },
+    { t: "Link and tag", p: "Type [[ to link another note, a goal or a habit. Type # in a line to tag it.", k: ["link"] },
+    { t: "Make a page", p: "⌘] turns any line into a page of its own. The line stays here and opens it.", k: ["page"] },
+    { t: "Add blocks", p: "The slash menu adds callouts, tables, pictures, files, code and more.", k: ["blocks"] },
+    { t: "See what's connected", p: "Coral gathers the note's tasks, the notes that link here, the ones it links to, and its project's other notes.", k: ["conn"] },
+    { t: "That's a note", p: "A title, a home, and lines that can be words, tasks, links or pages. Play it again, or show everything.", k: [] }
+  ];
+  const info = {
+    title: { name: "Title", step: 1,
+      what: "The note's name. It's the first line, and it's what Notes, search and links show.",
+      make: ["<kbd>⌘N</kbd> makes a new note with the cursor in its title."],
+      shows: ["Notes, in its folder.", "Search with <kbd>⌘K</kbd>.", "Every <kbd>[[</kbd> link to it."],
+      tip: "A project's or an area's own note has the project's or area's name as its title. Rename either, and both change." },
+    home: { name: "Home", step: 2,
+      what: "Where the note lives: the area and project it's filed to, shown above the title. Notes also sit in a folder.",
+      make: ["File under… above the title of a note that isn't filed yet.", "Move to Project, Move to Area or Move to Folder from the note's menu.", "A <kbd>#</kbd> tag that names an area or a project offers to file the note there."],
+      shows: ["The Resources tab of the project or area it's filed to.", "Notes, in its folder."],
+      tip: "Every step in the path above the title opens its page." },
+    props: { name: "Properties", step: 3,
+      what: "One row under the title for tags and facts of your own: Text, Choice, Choices, Date, Number, Checkbox or Link.",
+      make: ["+ Property under the title, then pick or make one.", "+ Tag for a tag."],
+      shows: ["On the note, in its row.", "In coves, which can gather notes by them.", "In Markdown exports, as front matter."],
+      tip: "Properties are one shared list, so Status means the same thing on every note." },
+    text: { name: "Writing", step: 4,
+      what: "Everything that isn't a task: headings, paragraphs, lists, quotes.",
+      make: ["At the start of a line: <kbd>#</kbd> heading, <kbd>-</kbd> list, <kbd>1.</kbd> numbered, <kbd>&gt;</kbd> quote.", "<kbd>⌘B</kbd> bold, <kbd>⌘I</kbd> italic, <kbd>⌘U</kbd> highlight."],
+      shows: ["In the note. Search finds every word."],
+      tip: "<kbd>⌥⌘[</kbd> folds a heading, and <kbd>⌃⌘↑</kbd> / <kbd>⌃⌘↓</kbd> move a line." },
+    task: { name: "Task", step: 5,
+      what: "A line with a round box. It stays where you wrote it, and shows up wherever it's due.",
+      make: ["Type <kbd>[ ]</kbd> at the start of a line, or press <kbd>⌘Return</kbd>.", "In its title: <kbd>@friday</kbd> day, <kbd>&lt;</kbd> deadline, <kbd>+</kbd> project, <kbd>&amp;</kbd> area, <kbd>p1</kbd> priority."],
+      shows: ["Today and the Planner on its day.", "Tasks, and its project's Tasks tab.", "This note's Connected panel."],
+      tip: "<kbd>⇧⌘M</kbd> (or a swipe right on iPhone) opens every fact about a task." },
+    check: { name: "Checklist", step: 6,
+      what: "A square box to tick that stays in this note.",
+      make: ["Type <kbd>/check</kbd> in the note.", "Make Task turns an item into a real task when it needs a day."],
+      shows: ["Only here. It never fills up Tasks or the Planner."],
+      tip: "Use a checklist for steps, a task for things with a day or a project." },
+    link: { name: "Links & tags", step: 7,
+      what: "A link points to another note, a goal or a habit. A tag labels the line.",
+      make: ["Type <kbd>[[</kbd> and a name to link.", "Type <kbd>#</kbd> and a word to tag.", "<kbd>⇧⌘K</kbd> links selected words to a web address."],
+      shows: ["The linked note lists this one under Links here.", "Search and coves gather everything with a tag."],
+      tip: "Nothing to keep in step: the note you link to lists this one under Links here by itself." },
+    page: { name: "Page", step: 8,
+      what: "A line that is a whole note of its own, with its own title, lines and pages.",
+      make: ["<kbd>⌘]</kbd> turns the line you're on into a page.", "<kbd>/page</kbd> starts a new one."],
+      shows: ["As a line in this note, which opens it.", "<kbd>⌘[</kbd> takes you back up to the parent."],
+      tip: "Pages are good for detail that would crowd the note: sketches, drafts, minutes." },
+    blocks: { name: "Blocks", step: 9,
+      what: "Anything more than a line of text: callouts, tables, pictures and files, code, dividers.",
+      make: ["Type <kbd>/</kbd> and the block's name: <kbd>/table</kbd>, <kbd>/callout</kbd>, <kbd>/picture</kbd>.", "<kbd>⇧⌘J</kbd> makes the line a callout."],
+      shows: ["In the note, where you put it.", "Pictures and files sync to your other devices."],
+      tip: "Callouts come in four kinds: callout, tip, warning and danger." },
+    conn: { name: "Connected", step: 10,
+      what: "What Coral knows about this note, gathered in one place. You don't set anything up.",
+      make: ["Nothing to make. It fills in as you write tasks, links and file the note."],
+      shows: ["On the Mac, the right-hand sidebar.", "On iPhone, at the foot of the note or in its … menu."],
+      tip: "Four groups: Tasks in this note, Links here, Links from here, and Also in its project." }
+  };
+  const N = steps.length;
+  const body = document.body;
+  const groups = [...document.querySelectorAll("#stage [data-step]")];
+  const kinds = [...document.querySelectorAll("#kinds li")];
+  const capn = document.getElementById("capn"), capt = document.getElementById("capt"), capp = document.getElementById("capp");
+  const playBtn = document.getElementById("play"), modeBtn = document.getElementById("mode");
+  const dotsBox = document.getElementById("dots");
+  const dotBtns = steps.map((s, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `Step ${i + 1}: ${s.t}`);
+    b.addEventListener("click", () => { stop(); go(i + 1); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+  // The coral that grows with the build: a seeded branching tree, one batch of branches per step.
+  const reef = document.getElementById("reef");
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const branches = [];
+  (function grow(x, y, ang, len, w, depth) {
+    const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+    const bend = (rnd() - 0.5) * len * 0.5;
+    const cx = (x + ex) / 2 + Math.cos(ang + Math.PI / 2) * bend, cy = (y + ey) / 2 + Math.sin(ang + Math.PI / 2) * bend;
+    branches.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, w, depth, ex, ey, tip: depth === 4 });
+    if (depth === 4) return;
+    const kids = depth === 0 ? 3 : 2;
+    for (let k = 0; k < kids; k++) {
+      const spread = depth === 0 ? (k - 1) * 0.62 : (k ? 1 : -1) * (0.3 + rnd() * 0.32);
+      grow(ex, ey, ang + spread + (rnd() - 0.5) * 0.18, len * (0.66 + rnd() * 0.12), w * 0.7, depth + 1);
+    }
+  })(50, 97, -Math.PI / 2, 24, 7.5, 0);
+  branches.sort((a, b) => a.depth - b.depth || a.ex - b.ex);
+  const branchEls = branches.map((b, i) => {
+    const step = Math.min(10, 1 + Math.floor(i / branches.length * 10));
+    const p = el(reef, "path", { d: b.d, class: "br", pathLength: 1, "stroke-width": b.w.toFixed(2) });
+    return { p, step, b };
+  });
+  const polyps = branches.filter(b => b.tip).map(b => el(reef, "circle", { cx: b.ex.toFixed(1), cy: b.ey.toFixed(1), r: 3.8, class: "po" }));
+  function growReef(n, animate) {
+    let k = 0;
+    branchEls.forEach(({ p, step }) => {
+      const show = step <= n;
+      if (show && p.classList.contains("off") && animate) p.style.setProperty("--d", (k++ * 0.06).toFixed(2) + "s");
+      else p.style.setProperty("--d", "0s");
+      p.classList.toggle("off", !show);
+    });
+    polyps.forEach(c => c.classList.toggle("off", n < N));
+  }
+  // Faint depth contours behind the map, like a sea chart's soundings.
+  const chart = document.getElementById("chart");
+  for (let i = 0; i < 9; i++) {
+    const cx = 560 - i * 4, cy = 30, rx = 46 + i * 58, ry = 30 + i * 36;
+    let d = "";
+    for (let a = 0; a <= 64; a++) {
+      const t = a / 64 * Math.PI * 2;
+      const wob = 1 + 0.07 * Math.sin(t * 3 + i) + 0.04 * Math.sin(t * 5 + i * 2);
+      d += (a ? "L" : "M") + (cx + Math.cos(t) * rx * wob).toFixed(1) + " " + (cy + Math.sin(t) * ry * wob).toFixed(1);
+    }
+    el(chart, "path", { d: d + "Z" });
+  }
+  [[548, 36, "2"], [520, 150, "6"], [430, 40, "9"], [560, 200, "11"], [482, 96, "14"]].forEach(([x, y, t]) => el(chart, "text", { x, y }, t));
+
+  // One soft outline that swells out from each part as it lands, in its colour.
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const stage = document.getElementById("stage");
+  function ripple(n) {
+    if (reduceMotion.matches) return;
+    const g = groups.find(x => Number(x.dataset.step) === n);
+    if (!g) return;
+    const sr = stage.getBoundingClientRect(), r = g.getBoundingClientRect();
+    const d = document.createElement("div");
+    d.className = "burst";
+    d.style.cssText = `left:${r.left - sr.left - 6}px;top:${r.top - sr.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px;--c:${getComputedStyle(g).getPropertyValue("--c")}`;
+    stage.appendChild(d);
+    const a = d.animate([{ transform: "scale(.96)", opacity: 0.6 }, { transform: "scale(1.04)", opacity: 0 }], { duration: 1200, delay: 250, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" });
+    a.onfinish = () => d.remove();
+  }
+  let cur = 0, timer = null, autoStart = null;
+  function go(n) {
+    const was = cur;
+    cur = Math.max(1, Math.min(N, n));
+    growReef(cur, cur > was);
+    groups.forEach(g => g.classList.toggle("off", Number(g.dataset.step) > cur));
+    if (cur === was + 1) ripple(cur);
+    const met = new Set(steps.slice(0, cur).flatMap(s => s.k));
+    const on = new Set(cur === N ? kinds.map(k => k.dataset.k) : steps[cur - 1].k);
+    kinds.forEach(k => { k.classList.toggle("on", on.has(k.dataset.k)); k.classList.toggle("met", met.has(k.dataset.k)); });
+    dotBtns.forEach((b, i) => { b.classList.toggle("done", i + 1 < cur); if (i + 1 === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    capn.textContent = `Step ${cur} of ${N}`;
+    capt.textContent = steps[cur - 1].t;
+    capp.textContent = steps[cur - 1].p;
+    if (cur === N) stop();
+  }
+  function setPlay(on) { playBtn.textContent = on ? "Pause" : (cur === N ? "Replay" : "Play"); playBtn.setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearTimeout(autoStart); clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (cur === N) go(1);
+    clearInterval(timer);
+    timer = setInterval(() => go(cur + 1), 4200);
+    setPlay(true);
+  }
+  const infoBox = document.getElementById("info");
+  let openKind = null;
+  function closeInfo() {
+    openKind = null;
+    infoBox.hidden = true;
+    body.classList.remove("focus");
+    groups.forEach(g => g.classList.remove("hit"));
+    kinds.forEach(k => k.classList.remove("sel"));
+  }
+  function setWhole(whole) {
+    stop();
+    if (openKind) closeInfo();
+    body.classList.toggle("whole", whole);
+    body.classList.toggle("guided", !whole);
+    modeBtn.textContent = whole ? "Build it step by step" : "Show everything";
+    modeBtn.setAttribute("aria-pressed", String(whole));
+    try { localStorage.setItem("coralnote-mode", whole ? "whole" : "guided"); } catch (e) {}
+    if (!whole) { go(1); play(); }
+  }
+  function openInfo(kind) {
+    const d = info[kind];
+    if (!d) return;
+    if (openKind === kind) { closeInfo(); return; }
+    openKind = kind;
+    const tile = kinds.find(k => k.dataset.k === kind);
+    kinds.forEach(k => k.classList.toggle("sel", k === tile));
+    const head = document.getElementById("infohead");
+    head.style.color = tile.style.color;
+    head.innerHTML = `<i class="ic">${tile.querySelector(".ic").innerHTML}</i><h3>${d.name}</h3>`;
+    const list = items => items.length > 1 ? `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>` : `<p>${items[0]}</p>`;
+    document.getElementById("infocols").innerHTML =
+      `<div><h4>What it is</h4><p>${d.what}</p></div>` +
+      `<div><h4>How to make one</h4>${list(d.make)}</div>` +
+      `<div><h4>Where it shows up</h4>${list(d.shows)}</div>` +
+      `<div><h4>Good to know</h4><p>${d.tip}</p></div>`;
+    infoBox.hidden = false;
+    if (body.classList.contains("whole")) {
+      body.classList.add("focus");
+      groups.forEach(g => g.classList.toggle("hit", g.dataset.k === kind));
+    } else {
+      stop();
+      go(d.step);
+    }
+  }
+  playBtn.addEventListener("click", () => timer ? stop() : play());
+  document.getElementById("prev").addEventListener("click", () => { stop(); go(cur - 1); });
+  document.getElementById("next").addEventListener("click", () => { stop(); go(cur + 1); });
+  modeBtn.addEventListener("click", () => setWhole(!body.classList.contains("whole")));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && openKind) { closeInfo(); return; }
+    if (body.classList.contains("whole") || e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight") { stop(); go(cur + 1); }
+    if (e.key === "ArrowLeft") { stop(); go(cur - 1); }
+  });
+  kinds.forEach(k => {
+    k.setAttribute("role", "button");
+    k.setAttribute("tabindex", "0");
+    k.setAttribute("aria-label", `${k.querySelector("b").textContent}: show it in the note and more about it`);
+    k.addEventListener("click", () => openInfo(k.dataset.k));
+    k.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInfo(k.dataset.k); } });
+  });
+  document.getElementById("infox").addEventListener("click", closeInfo);
+  let saved = null;
+  try { saved = localStorage.getItem("coralnote-mode"); } catch (e) {}
+  const m = /^#step-(\d+)$/.exec(location.hash);
+  if (m) { go(Number(m[1])); setPlay(false); }
+  else if (location.hash === "#all" || saved === "whole") { setWhole(true); }
+  else { go(1); autoStart = setTimeout(play, 900); }
+}
+</script>
+<footer class="site-foot">
+  <p><a href="../index.html">Coral</a> · <a href="index.html">Help</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="mailto:support@getcoralapp.com">support@getcoralapp.com</a> · © 2026</p>
+</footer>
+</body>
+</html>
