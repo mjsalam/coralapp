@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Coral fits together — Coral Help</title>
+<meta name="description" content="An animated map of how Coral fits together: areas, goals, projects, habits, notes, tasks, journals and the views that gather them. Watch it build step by step, or see it all at once.">
+<meta property="og:title" content="How Coral fits together">
+<meta property="og:description" content="An animated map of how Coral fits together: areas, goals, projects, habits, notes, tasks, journals and the views that gather them. Watch it build step by step, or see it all at once.">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* VOICE everyday reference, calm, Coral's own look
+   IDEA a guided build: the map assembles itself piece by piece, like a tour, and can be shown whole
+   PICTURE a made-up Work area as live-looking cards (rings, bars, week dots), one task flowing out to three views, time as nested boxes
+   COLOUR Coral paper white and graphite; one colour per kind of thing, carried from the legend into the drawing; coral marks the task
+   TYPE Newsreader (the app's New York) for titles + Inter for text
+   LAYOUT title, a step bar (caption + controls), legend strip, the map full width, rules; on a phone the legend is three across and the map scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#17181a);--ink:light-dark(#1d2321,#e8e8e4);--mute:light-dark(#5d6663,#a3a8a5);--rule:light-dark(#e2e4df,#34363a);--card:light-dark(#ffffff,#222427);--edge:light-dark(#d5d8d2,#414448);--paper:light-dark(#f3f3ef,#1d1f22);
+--area:light-dark(#7442b0,#c19af0);--areabg:light-dark(#f2ecf9,#261f30);--areaedge:light-dark(#d4c1ea,#4f3f66);
+--goal:light-dark(#b0640a,#f0b04a);--proj:light-dark(#2a66c9,#86acf5);--habit:light-dark(#2b8549,#72cf92);--note:light-dark(#3c4643,#c9cdca);
+--task:light-dark(#d9482f,#ff7a63);--check:light-dark(#6b7571,#a3a8a5);--jour:light-dark(#3b6d97,#82b3dc);--tag:light-dark(#a33b88,#e78dd0);
+--teal:light-dark(#22756c,#5fc2b4);--tealbg:light-dark(#e5f1ee,#1b2d2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+h1{font:600 clamp(32px,4.4vw,46px)/1.05 "New York",ui-serif,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{margin:0 0 16px;max-width:62em;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.bar{position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 8%,transparent);display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.cap{flex:1 1 420px;min-height:52px}
+.cap .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cap h3{font:600 21px/1.15 "New York",ui-serif,Georgia,serif;margin:0 0 2px}
+.cap p{margin:0;font-size:15px;color:var(--mute);max-width:62em}
+.ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button{font:500 14px/1 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:10px;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.pri{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.dots{display:flex;gap:4px;align-items:center;padding:0 4px}
+.dots button{min-width:0;min-height:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--rule);border:0}
+.dots button[aria-current=step]{background:var(--teal);width:22px;border-radius:6px}
+.dots button.done{background:color-mix(in srgb,var(--teal) 45%,var(--rule))}
+.whole .cap,.whole .dots,.whole .stepbtn,.whole .reef{display:none}
+.kinds{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.kinds li{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 10px 11px;display:flex;flex-direction:column;gap:4px;transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.3,.4,1),border-color .4s}
+.guided .kinds li{opacity:.38}
+.kinds li{cursor:pointer;position:relative}
+.kinds li:hover{border-color:currentColor;opacity:1}
+.kinds li:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.kinds li.sel{opacity:1;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.info{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px 18px 18px;margin:-10px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.info[hidden]{display:none}
+.info header{display:flex;align-items:center;gap:12px;grid-column:1}
+.info header .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 13%,transparent)}
+.info header svg{width:22px;height:22px}
+.info h3{font:600 24px/1.1 "New York",ui-serif,Georgia,serif;margin:0;color:var(--ink)}
+.info .x{grid-column:2;grid-row:1;align-self:start}
+.info .cols{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin-top:10px}
+.info h4{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 3px}
+.info p,.info li{font-size:15px;line-height:1.45;margin:0}
+.info ul{margin:0;padding-left:1.1em}
+.info kbd{font:500 13px/1 -apple-system,system-ui;background:var(--paper);border:1px solid var(--edge);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.focus .map [data-step]{opacity:.16;transition:opacity .35s ease}
+.focus .map [data-step].hit{opacity:1}
+@media(max-width:860px){.info .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.info .cols{grid-template-columns:minmax(0,1fr)}}
+.guided .kinds li.on{opacity:1;border-color:currentColor;transform:translateY(-3px)}
+.guided .kinds li.met{opacity:.8}
+.kinds .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 13%,transparent)}
+.kinds svg{width:20px;height:20px}
+.kinds b{font-weight:600;font-size:15px;color:var(--ink)}
+.kinds span{font-size:13px;line-height:1.3;color:var(--mute)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative}
+.wrap{position:relative}
+.wrap>h1,.wrap>.lede{position:relative;z-index:1}
+.chart{position:absolute;right:max(4vw,16px);top:0;width:min(600px,55%);height:230px;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 95%);mask-image:linear-gradient(to left,#000 35%,transparent 95%)}
+.chart path{fill:none;stroke:color-mix(in srgb,var(--jour) 30%,transparent);stroke-width:1}
+.chart text{fill:color-mix(in srgb,var(--jour) 60%,transparent);font:italic 13px "New York",ui-serif,Georgia,serif}
+.reef{flex:none;width:64px;height:64px;margin:-4px 0 -4px -2px}
+.reef .br{fill:none;stroke:var(--task);stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1) var(--d,0s)}
+.reef .br.off{stroke-dashoffset:1;transition:none}
+.reef .po{fill:color-mix(in srgb,var(--task) 55%,var(--card));transform-box:fill-box;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,1.6,.4,1) .7s,opacity .4s .7s}
+.reef .po.off{transform:scale(0);opacity:0;transition:none}
+.ripple{fill:none;stroke-width:2;pointer-events:none}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:0 0 6px}
+@media(max-width:720px){.chart{display:none}}
+@media(max-width:1000px){.swipe{display:block}}
+.map{display:block;width:100%;min-width:980px;height:auto}
+.map text{font-family:-apple-system,system-ui,sans-serif;fill:var(--ink)}
+.map .ser{font-family:"New York",ui-serif,Georgia,serif;font-weight:600}
+.map .m{fill:var(--mute)}
+.lbl{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.lbla{paint-order:stroke;stroke:var(--areabg);stroke-width:5px;stroke-linejoin:round}
+.sym{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.map [data-step]{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .55s ease,transform .75s cubic-bezier(.2,1.35,.4,1)}
+.map .draw{stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) .35s}
+.guided .map [data-step].off{opacity:0;transform:translateY(10px) scale(.97)}
+.guided .map [data-step].off .draw{stroke-dashoffset:1;transition:none}
+.note{color:var(--mute);font-size:13px;margin:6px 0 26px}
+h2{font:600 26px/1.1 "New York",ui-serif,Georgia,serif;letter-spacing:-.01em;margin:0 0 12px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin:0;padding:0;list-style:none}
+.rules li{border-top:1px solid var(--rule);padding-top:10px}
+.rules b{display:block;font-weight:600;margin-bottom:2px}
+.rules span{color:var(--mute);font-size:15px}
+@media(max-width:1080px){.kinds{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:860px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.cap{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.reef .br,.reef .po{transition:none}.map [data-step],.kinds li{transition:opacity .3s ease}.guided .map [data-step].off{transform:none}.guided .kinds li.on{transform:none}.map .draw{transition:none}}
+@media print{@page{size:A4 landscape;margin:8mm}:root{color-scheme:light}body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.guided .map [data-step].off{opacity:1;transform:none}.guided .map [data-step].off .draw{stroke-dashoffset:0}.guided .kinds li{opacity:1;transform:none}.wrap{padding:0;max-width:none}h1{font-size:26px;margin-bottom:4px}.lede{margin-bottom:6px}.kinds{grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:6px}.kinds li{padding:5px}.kinds .ic{width:22px;height:22px}.kinds svg{width:14px;height:14px}.kinds b{font-size:11px}.kinds span{font-size:9px}.map{min-width:0}.note{margin:2px 0 6px;font-size:9px}h2{font-size:15px;margin-bottom:4px}.rules{gap:4px 16px}.rules li{padding-top:4px}.rules span{font-size:10px}}
+
+.site-nav,.site-foot{background:#0D1920;color:#7A8E9A;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.site-nav{padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.site-nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.site-nav .word{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#EDE8E3}
+.site-nav .back,.site-foot a{font-size:13px;color:#7A8E9A;text-decoration:none}
+.site-nav .back:hover,.site-foot a:hover{color:#EDE8E3}
+.site-foot{padding:32px 24px;text-align:center;font-size:13px;margin-top:40px}
+.site-foot a{text-decoration:underline}
+@media print{.site-nav,.site-foot{display:none}}
+</style>
+</head>
+<body class="guided">
+<nav class="site-nav">
+  <a class="brand" href="../index.html">
+    <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="22" cy="22" r="5.5" fill="#CC4638"/>
+      <line x1="22" y1="16.5" x2="22" y2="7" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="5.5" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="22" y1="27.5" x2="22" y2="37" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="38.5" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="16.5" y1="22" x2="7" y2="22" stroke="#CC4638" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="5.5" cy="22" r="2.5" fill="#CC4638" fill-opacity="0.6"/>
+      <line x1="27.5" y1="22" x2="37" y2="22" stroke="#2B7A8A" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="38.5" cy="22" r="2.5" fill="#2B7A8A" fill-opacity="0.7"/>
+    </svg>
+    <span class="word">Coral</span>
+  </a>
+  <a class="back" href="index.html">← Help</a>
+</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-area" viewBox="0 0 24 24"><g class="sym"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></g></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-proj" viewBox="0 0 24 24"><g class="sym"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></g></symbol>
+  <symbol id="i-habit" viewBox="0 0 24 24"><g class="sym"><path d="M5.5 11A7 7 0 0 1 17.5 7"/><path d="M17.8 3.5v3.8H14"/><path d="M18.5 13A7 7 0 0 1 6.5 17"/><path d="M6.2 20.5v-3.8H10"/></g></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><g class="sym"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></g></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="12" r="8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g class="sym"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5.2"/></g></symbol>
+  <symbol id="i-jour" viewBox="0 0 24 24"><g class="sym"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g class="sym"><path d="M10 4L8 20M16.5 4l-2 16M5 9h15M4 15h15"/></g></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><g class="sym"><path d="M3.5 6.5h6l2 2.2h9v10.8h-17z"/></g></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.4"/></g></symbol>
+  <symbol id="i-planner" viewBox="0 0 24 24"><g class="sym"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9.3 4v16M14.7 4v16"/></g></symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><g class="sym"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></g></symbol>
+  <symbol id="i-coves" viewBox="0 0 24 24"><g class="sym"><path d="M3 9.5q3-3 6 0t6 0 6 0"/><path d="M3 15q3-3 6 0t6 0 6 0"/></g></symbol>
+  <symbol id="i-reef" viewBox="0 0 24 24"><g class="sym"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M12 7.2v9.6M12 11H6v5.8M12 11h6v5.8"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g class="sym"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></symbol>
+</svg>
+<div class="wrap">
+<svg class="chart" id="chart" viewBox="0 0 600 230" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"></svg>
+<h1>How Coral fits together</h1>
+<p class="lede"><b>Areas</b> are the parts of life you keep up. <b>Goals, projects and habits</b> live inside them. Everything you write is a <b>note</b>, and a <b>task</b> is a line in a note that shows up wherever it's needed. The <b>views</b> store nothing; they gather it all back.</p>
+
+<div class="bar" id="bar">
+  <svg class="reef" id="reef" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <div class="cap" aria-live="polite"><div class="n" id="capn">Step 1 of 11</div><h3 id="capt">Start with an area</h3><p id="capp"></p></div>
+  <div class="ctl">
+    <button class="stepbtn" id="prev" aria-label="Previous step">‹</button>
+    <button class="stepbtn pri" id="play" aria-label="Pause">Pause</button>
+    <button class="stepbtn" id="next" aria-label="Next step">›</button>
+    <div class="dots" id="dots" role="group" aria-label="Steps"></div>
+    <button id="mode" aria-pressed="false">Show everything</button>
+  </div>
+</div>
+
+<ul class="kinds" id="kinds">
+  <li data-k="area" style="color:var(--area)"><i class="ic"><svg><use href="#i-area"/></svg></i><b>Area</b><span>A part of life you keep up</span></li>
+  <li data-k="goal" style="color:var(--goal)"><i class="ic"><svg><use href="#i-goal"/></svg></i><b>Goal</b><span>Where you want to be, by a date</span></li>
+  <li data-k="proj" style="color:var(--proj)"><i class="ic"><svg><use href="#i-proj"/></svg></i><b>Project</b><span>Work that ends</span></li>
+  <li data-k="habit" style="color:var(--habit)"><i class="ic"><svg><use href="#i-habit"/></svg></i><b>Habit</b><span>Something you repeat</span></li>
+  <li data-k="note" style="color:var(--note)"><i class="ic"><svg><use href="#i-note"/></svg></i><b>Note</b><span>Anything you write</span></li>
+  <li data-k="task" style="color:var(--task)"><i class="ic"><svg><use href="#i-task"/></svg></i><b>Task</b><span>A line that travels to where it's due</span></li>
+  <li data-k="check" style="color:var(--check)"><i class="ic"><svg><use href="#i-check"/></svg></i><b>Checklist</b><span>A box that stays in its note</span></li>
+  <li data-k="jour" style="color:var(--jour)"><i class="ic"><svg><use href="#i-jour"/></svg></i><b>Journal</b><span>A note for each day to year</span></li>
+  <li data-k="tag" style="color:var(--tag)"><i class="ic"><svg><use href="#i-tag"/></svg></i><b>Tag</b><span>A label on any line</span></li>
+</ul>
+<section class="info" id="info" hidden aria-live="polite">
+  <header id="infohead"></header>
+  <button class="x" id="infox" aria-label="Close details">Close</button>
+  <div class="cols" id="infocols"></div>
+</section>
+
+<p class="swipe" aria-hidden="true">Swipe sideways to see the whole map ›</p>
+<div class="scroll">
+<svg class="map" id="map" viewBox="0 0 1200 850" role="img" aria-labelledby="mapt">
+<title id="mapt">A made-up Work area holds two goals, two projects and three habits. Website redesign serves the goal Launch version 2; Team handbook and the habit Write 300 words serve Write more clearly. The note Kickoff notes sits in the folder Meetings and is filed in Website redesign; its task Send proposal shows up in Today, Tasks and Planner. Journals nest: a day inside a week, month, quarter and year. Eight views gather everything.</title>
+<defs>
+  <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--goal)"/></marker>
+  <marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--note)"/></marker>
+  <marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--task)"/></marker>
+</defs>
+
+<!-- 1 AREA -->
+<g data-step="1">
+<rect x="20" y="20" width="760" height="350" rx="18" style="fill:var(--areabg);stroke:var(--areaedge)"/>
+<use href="#i-area" x="42" y="36" width="28" height="28" style="color:var(--area)"/>
+<text x="78" y="60" class="ser" font-size="27">Work</text>
+<text x="154" y="58" font-size="14" font-weight="600" style="fill:var(--area)">Area</text>
+<text x="44" y="90" class="m" font-size="13.5">Never finished. Its own note, plus tabs: Note, Overview, Projects, Goals, Habits, Tasks, Resources.</text>
+</g>
+
+<!-- 2 GOAL -->
+<g data-step="2">
+<use href="#i-goal" x="44" y="105" width="17" height="17" style="color:var(--goal)"/><text x="66" y="119" font-size="14" font-weight="600" style="fill:var(--goal)">Goals</text>
+<rect x="44" y="132" width="190" height="64" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="58" y="158" font-size="14.5" font-weight="600">Launch version 2</text>
+<text x="58" y="180" class="m" font-size="13">by Jun 30</text>
+<circle cx="211" cy="182" r="11" fill="none" stroke-width="4" style="stroke:var(--rule)"/>
+<circle cx="211" cy="182" r="11" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--goal)" stroke-dasharray="41.5 69.1" transform="rotate(-90 211 182)"/>
+</g>
+
+<!-- 3 PROJECT -->
+<g data-step="3">
+<use href="#i-proj" x="270" y="105" width="17" height="17" style="color:var(--proj)"/><text x="292" y="119" font-size="14" font-weight="600" style="fill:var(--proj)">Projects</text>
+<rect x="270" y="128" width="296" height="106" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="284" y="153" font-size="15" font-weight="600">Website redesign</text>
+<text x="284" y="173" class="m" font-size="13">Ends Mar 20 · 3 of 8 done</text>
+<rect x="452" y="164" width="100" height="6" rx="3" style="fill:var(--rule)"/>
+<rect x="452" y="164" width="37" height="6" rx="3" style="fill:var(--proj)"/>
+<line x1="284" y1="190" x2="552" y2="190" style="stroke:var(--rule)"/>
+<g font-size="12" class="m"><text x="321" y="215">Overview</text><text x="385" y="215">Tasks</text><text x="427" y="215">Resources</text><text x="498" y="215">Timeline</text></g>
+<text x="284" y="215" font-size="12" font-weight="600" style="fill:var(--proj)">Note</text>
+<rect x="284" y="221" width="27" height="2.5" rx="1" style="fill:var(--proj)"/>
+<path class="draw" pathLength="1" d="M270 164 H239" fill="none" style="stroke:var(--goal)" stroke-width="1.7" marker-end="url(#mg)"/>
+<text x="252" y="156" font-size="12" text-anchor="middle" class="lbla" style="fill:var(--goal)">serves</text>
+</g>
+
+<!-- 4 HABITS -->
+<g data-step="4">
+<use href="#i-habit" x="588" y="105" width="17" height="17" style="color:var(--habit)"/><text x="610" y="119" font-size="14" font-weight="600" style="fill:var(--habit)">Habits</text>
+<rect x="588" y="128" width="172" height="56" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<rect x="588" y="192" width="172" height="56" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="602" y="151" font-size="14" font-weight="500">Clear the inbox</text>
+<text x="602" y="215" font-size="14" font-weight="500">Plan tomorrow</text>
+<g class="m" font-size="12" text-anchor="end"><text x="748" y="172">daily</text><text x="748" y="236">weekdays</text></g>
+<g id="dots4"></g>
+</g>
+
+<!-- 5 MORE THAT SERVES -->
+<g data-step="5">
+<rect x="44" y="258" width="190" height="64" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="58" y="284" font-size="14.5" font-weight="600">Write more clearly</text>
+<text x="58" y="306" class="m" font-size="13">by Dec 31</text>
+<circle cx="211" cy="300" r="11" fill="none" stroke-width="4" style="stroke:var(--rule)"/>
+<circle cx="211" cy="300" r="11" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--goal)" stroke-dasharray="17.3 69.1" transform="rotate(-90 211 300)"/>
+<rect x="270" y="258" width="296" height="64" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="284" y="282" font-size="15" font-weight="600">Team handbook</text>
+<text x="284" y="304" class="m" font-size="13">Ends Apr 21 · 1 of 5 done</text>
+<rect x="452" y="295" width="100" height="6" rx="3" style="fill:var(--rule)"/>
+<rect x="452" y="295" width="20" height="6" rx="3" style="fill:var(--proj)"/>
+<rect x="588" y="262" width="172" height="56" rx="11" style="fill:var(--card);stroke:var(--edge)"/>
+<text x="602" y="285" font-size="14" font-weight="500">Write 300 words</text>
+<text x="748" y="306" class="m" font-size="12" text-anchor="end">daily</text>
+<g id="dots5"></g>
+<g fill="none" style="stroke:var(--goal)" stroke-width="1.7" marker-end="url(#mg)">
+  <path class="draw" pathLength="1" d="M270 290 H239"/>
+  <path class="draw" pathLength="1" d="M674 318 V346 H139 V327"/>
+</g>
+<text x="252" y="282" font-size="12" text-anchor="middle" class="lbla" style="fill:var(--goal)">serves</text>
+<text x="420" y="350" font-size="12" text-anchor="middle" class="lbla" style="fill:var(--goal)">serves</text>
+</g>
+
+<!-- 6 NOTES -->
+<g data-step="6">
+<rect x="20" y="394" width="760" height="254" rx="18" style="fill:var(--paper);stroke:var(--edge)"/>
+<use href="#i-note" x="42" y="410" width="26" height="26" style="color:var(--note)"/>
+<text x="76" y="432" class="ser" font-size="25">Notes</text>
+<text x="44" y="460" class="m" font-size="13.5">Everything you write: in folders, filed to areas or projects.</text>
+<rect x="44" y="484" width="156" height="40" rx="10" style="fill:var(--card);stroke:var(--edge)"/>
+<use href="#i-folder" x="56" y="493" width="22" height="22" style="color:var(--mute)"/>
+<text x="86" y="509" font-size="14">Meetings</text>
+<text x="56" y="544" class="m" font-size="12.5">a folder</text>
+<path d="M200 504 H226" fill="none" style="stroke:var(--note)" stroke-width="1.6" marker-end="url(#mn)"/>
+<path d="M230 482 a8 8 0 0 1 8-8 H548 L566 492 V622 a8 8 0 0 1-8 8 H238 a8 8 0 0 1-8-8z" style="fill:var(--card);stroke:var(--edge)"/>
+<path d="M548 474 V492 H566" fill="none" style="stroke:var(--edge)"/>
+<text x="246" y="502" font-size="15.5" font-weight="600">Kickoff notes</text>
+<text x="246" y="530" font-size="14">Scope agreed: home, pricing and blog</text>
+<text x="590" y="530" class="m" font-size="13">a plain line</text>
+<path d="M566 500 H577 V180 H570" fill="none" style="stroke:var(--note)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#mn)"/>
+<text x="577" y="386" font-size="12" text-anchor="middle" class="lbl" style="fill:var(--note)">filed in</text>
+</g>
+
+<!-- 7 TASK -->
+<g data-step="7">
+<circle cx="253" cy="553" r="6.5" fill="none" style="stroke:var(--task)" stroke-width="1.8"/>
+<text x="267" y="558" font-size="14" font-weight="500">Send proposal</text>
+<g font-size="12" font-weight="600">
+  <rect x="370" y="545" width="30" height="19" rx="9.5" style="fill:color-mix(in srgb,var(--task) 14%,transparent)"/><text x="385" y="558.5" text-anchor="middle" style="fill:var(--task)">Fri</text>
+  <rect x="405" y="545" width="114" height="19" rx="9.5" style="fill:color-mix(in srgb,var(--proj) 14%,transparent)"/><text x="462" y="558.5" text-anchor="middle" style="fill:var(--proj)">Website redesign</text>
+  <rect x="524" y="545" width="26" height="19" rx="9.5" style="fill:color-mix(in srgb,var(--goal) 16%,transparent)"/><text x="537" y="558.5" text-anchor="middle" style="fill:var(--goal)">P1</text>
+</g>
+<text x="592" y="547" font-size="13" font-weight="600" style="fill:var(--task)">a task: shows up in</text>
+</g>
+
+<!-- 8 CHECKLIST, PAGE, TAG -->
+<g data-step="8">
+<rect x="247" y="575" width="13" height="13" rx="2.5" fill="none" style="stroke:var(--check)" stroke-width="1.6"/>
+<text x="267" y="586" font-size="14">Book a room for the review</text>
+<use href="#i-note" x="244" y="599" width="17" height="17" style="color:var(--teal)"/>
+<text x="266" y="613" font-size="14" font-weight="500" style="fill:var(--teal)">Brand guide ›</text>
+<rect x="364" y="600" width="66" height="19" rx="9.5" style="fill:color-mix(in srgb,var(--tag) 14%,transparent)"/>
+<text x="397" y="613.5" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--tag)">#design</text>
+<g class="m" font-size="13"><text x="590" y="586">a checklist item: stays put</text><text x="590" y="613">a sub-page, and a tag</text></g>
+</g>
+
+<!-- 9 JOURNALS -->
+<g data-step="9">
+<rect x="20" y="672" width="760" height="160" rx="18" style="fill:var(--paper);stroke:var(--edge)"/>
+<use href="#i-jour" x="42" y="684" width="26" height="26" style="color:var(--jour)"/>
+<text x="76" y="706" class="ser" font-size="25">Journals</text>
+<text x="190" y="705" class="m" font-size="13.5">A note for every day, inside every week, month, quarter and year.</text>
+<g style="stroke:color-mix(in srgb,var(--jour) 35%,transparent)">
+  <rect x="44" y="722" width="716" height="96" rx="12" style="fill:color-mix(in srgb,var(--jour) 8%,var(--card))"/>
+  <rect x="152" y="730" width="600" height="80" rx="11" style="fill:color-mix(in srgb,var(--jour) 14%,var(--card))"/>
+  <rect x="260" y="738" width="484" height="64" rx="10" style="fill:color-mix(in srgb,var(--jour) 20%,var(--card))"/>
+  <rect x="368" y="746" width="368" height="48" rx="9" style="fill:color-mix(in srgb,var(--jour) 26%,var(--card))"/>
+</g>
+<rect x="476" y="752" width="252" height="36" rx="8" style="fill:var(--card);stroke:var(--jour)" stroke-width="1.6"/>
+<g class="m" font-size="12"><text x="58" y="748">Year</text><text x="166" y="756">Quarter</text><text x="274" y="764">Month</text><text x="382" y="764">Week</text></g>
+<g font-size="15" font-weight="600"><text x="58" y="770">2026</text><text x="166" y="778">Q4</text><text x="274" y="786">December</text><text x="382" y="784">Week 50</text></g>
+<use href="#i-today" x="488" y="760" width="20" height="20" style="color:var(--jour)"/>
+<text x="514" y="775" font-size="14.5" font-weight="600">Today · Thu 10 Dec</text>
+</g>
+
+<!-- 10 VIEWS -->
+<g data-step="10">
+<rect x="810" y="20" width="370" height="812" rx="18" style="fill:var(--tealbg)"/>
+<text x="834" y="62" class="ser" font-size="25">Views that gather</text>
+<text x="834" y="86" class="m" font-size="13.5">Nothing is stored here. Each one collects</text>
+<text x="834" y="104" class="m" font-size="13.5">from everything on the left.</text>
+<g id="views"></g>
+<g fill="none" style="stroke:var(--task)" stroke-width="2" marker-end="url(#mt)">
+  <path class="draw" pathLength="1" d="M566 556 H780 Q795 556 795 541 V175 Q795 160 810 160 H836"/>
+  <path class="draw" pathLength="1" d="M566 556 H780 Q795 556 795 541 V259 Q795 244 810 244 H836"/>
+  <path class="draw" pathLength="1" d="M566 556 H780 Q795 556 795 541 V343 Q795 328 810 328 H836"/>
+</g>
+</g>
+</svg>
+</div>
+<p class="note">The example is made up.</p>
+
+<h2>Rules worth knowing</h2>
+<ul class="rules">
+  <li><b>A task stays where you wrote it</b><span>A day, project or area is a fact on the task. It shows up in all of those places without ever leaving its note.</span></li>
+  <li><b>Tasks travel, checklists don't</b><span>A task appears in Today, Tasks, the Planner and its project. A checklist item is just a box in its note.</span></li>
+  <li><b>Projects end, areas don't</b><span>A website redesign is done one day. Work never is. When a project ends, its area keeps going.</span></li>
+  <li><b>Every area and project is a note</b><span>The Note tab is a full note: write plans, phases and tasks in it like anywhere else.</span></li>
+  <li><b>Goals are served</b><span>Point a project or a habit at a goal and the goal shows what serves it. The Reef draws the whole picture.</span></li>
+  <li><b>Coves collect</b><span>Add any line from any note to a cove, or save a view of tasks and notes. The line stays in its note.</span></li>
+</ul>
+</div>
+<script>
+{
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (parent, tag, attrs, text) => {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    parent.appendChild(n);
+    return n;
+  };
+  const dotRow = (parent, week, top) => week.forEach((v, i) => el(parent, "circle", { cx: 606 + i * 11, cy: top + 40, r: 4.5,
+    style: v === 1 ? "fill:var(--habit)" : v === 0 ? "fill:none;stroke:var(--edge);stroke-width:1.4" : "fill:none;stroke:var(--edge);stroke-width:1.2;stroke-dasharray:2 2" }));
+  dotRow(document.getElementById("dots4"), [1,1,0,1,1,1,0], 128);
+  dotRow(document.getElementById("dots4"), [1,1,1,1,0,-1,-1], 192);
+  dotRow(document.getElementById("dots5"), [1,1,1,0,1,1,1], 262);
+
+  const views = [
+    ["i-today", "Today", "Your daily note, with the day's", "tasks, habits and events", true],
+    ["i-tasks", "Tasks", "Every task from every note, by", "day, project or area", true],
+    ["i-planner", "Planner", "Tasks and habits placed on", "the hours of your day", true],
+    ["i-jour", "Calendar", "Your events, beside the day's notes", ""],
+    ["i-overview", "Overview", "Cards across your whole life", ""],
+    ["i-coves", "Coves", "Lines collected from any note,", "or a saved view"],
+    ["i-reef", "The Reef", "A map of areas, goals and", "what serves them"],
+    ["i-search", "Search ⌘K", "Find and open anything", ""]
+  ];
+  const vg = document.getElementById("views");
+  views.forEach(([icon, name, a, b, hit], i) => {
+    const top = 124 + i * 84;
+    el(vg, "rect", { x: 838, y: top, width: 320, height: 72, rx: 11,
+      style: hit ? "fill:var(--card);stroke:var(--task);stroke-width:1.4" : "fill:var(--card);stroke:var(--edge)" });
+    el(vg, "rect", { x: 850, y: top + 19, width: 34, height: 34, rx: 9, style: "fill:color-mix(in srgb,var(--teal) 14%,transparent)" });
+    el(vg, "use", { href: "#" + icon, x: 857, y: top + 26, width: 20, height: 20, style: "color:var(--teal)" });
+    el(vg, "text", { x: 896, y: top + 27, "font-size": 15.5, "font-weight": 600, style: "fill:var(--teal)" }, name);
+    el(vg, "text", { x: 896, y: top + 47, "font-size": 13, class: "m" }, a);
+    if (b) el(vg, "text", { x: 896, y: top + 63, "font-size": 13, class: "m" }, b);
+  });
+
+  const steps = [
+    { t: "Start with an area", p: "An area is a part of life you keep up, like Work or Health. It's never finished, and it has its own note.", k: ["area"] },
+    { t: "Add a goal", p: "A goal is where you want to be, by a date. Its ring fills as the things that serve it get done.", k: ["goal"] },
+    { t: "Add a project", p: "A project is work that ends. Point it at a goal and it serves that goal. Each project opens as tabs: Note, Overview, Tasks, Resources, Timeline.", k: ["proj"] },
+    { t: "Add habits", p: "A habit is something you repeat. Each dot is a day you kept it.", k: ["habit"] },
+    { t: "Let things serve your goals", p: "Add more as you go. A goal can be served by projects and habits alike. The Reef draws this whole picture.", k: ["goal", "proj", "habit"] },
+    { t: "Write notes", p: "Everything you write is a note. Keep notes in folders, and file them to a project or an area so they show up there too.", k: ["note"] },
+    { t: "Add a task", p: "A task is a line in a note. Type @friday, +website or p1 as you write, and they become facts on the task.", k: ["task"] },
+    { t: "Checklists, pages and tags", p: "A checklist item stays in its note. A page nests inside a note. A tag labels any line.", k: ["check", "tag"] },
+    { t: "Journals", p: "There's a note for every day, inside each week, month, quarter and year. Today opens the daily note.", k: ["jour"] },
+    { t: "Views gather it back", p: "Nothing is stored in a view. Your task now shows up in Today, Tasks and the Planner, and it still lives in its note.", k: [] },
+    { t: "That's Coral", p: "Areas hold goals, projects and habits. Notes hold what you write. Views gather it all back. Play it again, or show everything.", k: [] }
+  ];
+  const N = steps.length;
+  // The coral that grows with the build: a seeded branching tree, one batch of branches per step.
+  const reef = document.getElementById("reef");
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const branches = [];
+  (function grow(x, y, ang, len, w, depth) {
+    const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+    const bend = (rnd() - 0.5) * len * 0.5;
+    const cx = (x + ex) / 2 + Math.cos(ang + Math.PI / 2) * bend, cy = (y + ey) / 2 + Math.sin(ang + Math.PI / 2) * bend;
+    branches.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, w, depth, ex, ey, tip: depth === 4 });
+    if (depth === 4) return;
+    const kids = depth === 0 ? 3 : 2;
+    for (let k = 0; k < kids; k++) {
+      const spread = depth === 0 ? (k - 1) * 0.62 : (k ? 1 : -1) * (0.3 + rnd() * 0.32);
+      grow(ex, ey, ang + spread + (rnd() - 0.5) * 0.18, len * (0.66 + rnd() * 0.12), w * 0.7, depth + 1);
+    }
+  })(50, 97, -Math.PI / 2, 24, 7.5, 0);
+  branches.sort((a, b) => a.depth - b.depth || a.ex - b.ex);
+  const branchEls = branches.map((b, i) => {
+    const step = Math.min(10, 1 + Math.floor(i / branches.length * 10));
+    const p = el(reef, "path", { d: b.d, class: "br", pathLength: 1, "stroke-width": b.w.toFixed(2) });
+    return { p, step, b };
+  });
+  const polyps = branches.filter(b => b.tip).map(b => el(reef, "circle", { cx: b.ex.toFixed(1), cy: b.ey.toFixed(1), r: 3.8, class: "po" }));
+  function growReef(n, animate) {
+    let k = 0;
+    branchEls.forEach(({ p, step }) => {
+      const show = step <= n;
+      if (show && p.classList.contains("off") && animate) p.style.setProperty("--d", (k++ * 0.06).toFixed(2) + "s");
+      else p.style.setProperty("--d", "0s");
+      p.classList.toggle("off", !show);
+    });
+    polyps.forEach(c => c.classList.toggle("off", n < N));
+  }
+  // Faint depth contours behind the map, like a sea chart's soundings.
+  const chart = document.getElementById("chart");
+  for (let i = 0; i < 9; i++) {
+    const cx = 560 - i * 4, cy = 30, rx = 46 + i * 58, ry = 30 + i * 36;
+    let d = "";
+    for (let a = 0; a <= 64; a++) {
+      const t = a / 64 * Math.PI * 2;
+      const wob = 1 + 0.07 * Math.sin(t * 3 + i) + 0.04 * Math.sin(t * 5 + i * 2);
+      d += (a ? "L" : "M") + (cx + Math.cos(t) * rx * wob).toFixed(1) + " " + (cy + Math.sin(t) * ry * wob).toFixed(1);
+    }
+    el(chart, "path", { d: d + "Z" });
+  }
+  [[548, 36, "2"], [520, 150, "6"], [430, 40, "9"], [560, 200, "11"], [482, 96, "14"]].forEach(([x, y, t]) => el(chart, "text", { x, y }, t));
+  // A single ring where each new piece lands, in its kind's colour.
+  const ringColour = ["", "--area", "--goal", "--proj", "--habit", "--goal", "--note", "--task", "--tag", "--jour", "--teal"];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mapSvg = document.getElementById("map");
+  function ripple(n) {
+    if (reduceMotion.matches || !ringColour[n]) return;
+    const g = groups.find(x => Number(x.dataset.step) === n);
+    if (!g) return;
+    const b = g.getBBox();
+    const r = Math.max(40, Math.min(260, Math.hypot(b.width, b.height) / 2));
+    const c = el(mapSvg, "circle", { cx: b.x + b.width / 2, cy: b.y + b.height / 2, r, class: "ripple", style: `stroke:var(${ringColour[n]})` });
+    c.style.transformBox = "fill-box"; c.style.transformOrigin = "50% 50%";
+    const anim = c.animate([{ transform: "scale(.15)", opacity: 0.55 }, { transform: "scale(1)", opacity: 0 }], { duration: 1300, easing: "cubic-bezier(.2,.7,.3,1)" });
+    anim.onfinish = () => c.remove();
+  }
+  const body = document.body;
+  const groups = [...document.querySelectorAll("#map [data-step]")];
+  const kinds = [...document.querySelectorAll("#kinds li")];
+  const dotsBox = document.getElementById("dots");
+  const playBtn = document.getElementById("play");
+  const modeBtn = document.getElementById("mode");
+  const capn = document.getElementById("capn"), capt = document.getElementById("capt"), capp = document.getElementById("capp");
+  steps.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Step ${i + 1}: ${s.t}`);
+    b.addEventListener("click", () => { stop(); go(i + 1); });
+    dotsBox.appendChild(b);
+  });
+  const dotBtns = [...dotsBox.children];
+  let cur = 0, timer = null, autoStart = null;
+
+  function go(n) {
+    const was = cur;
+    cur = Math.max(1, Math.min(N, n));
+    growReef(cur, cur > was);
+    if (cur === was + 1) ripple(cur);
+    groups.forEach(g => g.classList.toggle("off", Number(g.dataset.step) > cur));
+    const met = new Set(steps.slice(0, cur).flatMap(s => s.k));
+    const on = new Set(cur === N ? kinds.map(k => k.dataset.k) : steps[cur - 1].k);
+    kinds.forEach(k => { k.classList.toggle("on", on.has(k.dataset.k)); k.classList.toggle("met", met.has(k.dataset.k)); });
+    dotBtns.forEach((b, i) => { b.classList.toggle("done", i + 1 < cur); if (i + 1 === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    capn.textContent = `Step ${cur} of ${N}`;
+    capt.textContent = steps[cur - 1].t;
+    capp.textContent = steps[cur - 1].p;
+    if (cur === N) stop();
+  }
+  function setPlay(on) { playBtn.textContent = on ? "Pause" : (cur === N ? "Replay" : "Play"); playBtn.setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearTimeout(autoStart); clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (cur === N) go(1);
+    clearInterval(timer);
+    timer = setInterval(() => go(cur + 1), 4200);
+    setPlay(true);
+  }
+  function setWhole(whole) {
+    stop();
+    if (typeof closeInfo === "function" && openKind) closeInfo();
+    body.classList.toggle("whole", whole);
+    body.classList.toggle("guided", !whole);
+    modeBtn.textContent = whole ? "Build it step by step" : "Show everything";
+    modeBtn.setAttribute("aria-pressed", String(whole));
+    try { localStorage.setItem("coralmap-mode", whole ? "whole" : "guided"); } catch (e) {}
+    if (!whole) { go(1); play(); }
+  }
+  playBtn.addEventListener("click", () => timer ? stop() : play());
+  document.getElementById("prev").addEventListener("click", () => { stop(); go(cur - 1); });
+  document.getElementById("next").addEventListener("click", () => { stop(); go(cur + 1); });
+  modeBtn.addEventListener("click", () => setWhole(!body.classList.contains("whole")));
+  document.addEventListener("keydown", e => {
+    if (body.classList.contains("whole") || e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight") { stop(); go(cur + 1); }
+    if (e.key === "ArrowLeft") { stop(); go(cur - 1); }
+  });
+  // Click a kind: rewind the build to where it first appears, or (whole map) light up its pieces; open its details.
+  const info = {
+    area: { name: "Area", step: 1, groups: [1],
+      what: "A part of life you keep up for good, like Work, Health or Home. It never finishes.",
+      make: ["Areas in the sidebar, then New area at the foot of the list.", "In a task, type <kbd>&amp;</kbd> and the area's name to file it there."],
+      shows: ["Its own page with tabs: Note, Overview, Projects, Goals, Habits, Tasks, Resources.", "Empty tabs stay hidden until + Add brings one back."],
+      tip: "Projects, goals and habits live in an area. When a project ends, the area keeps going." },
+    goal: { name: "Goal", step: 2, groups: [2, 5],
+      what: "Where you want to be, by a date. Its ring fills as the things that serve it get done.",
+      make: ["Goals in the sidebar, or an area's Goals tab.", "Point a project or a habit at it, and it serves the goal."],
+      shows: ["The goal's page lists what serves it.", "The Reef maps every area, goal and next step."],
+      tip: "Free includes three goals; Coral Pro adds more and The Reef." },
+    proj: { name: "Project", step: 3, groups: [3, 5],
+      what: "Work that ends, like a launch, a move or a trip. It belongs to an area and can serve a goal.",
+      make: ["Projects in the sidebar, then New project.", "In a task, type <kbd>+</kbd> and the project's name."],
+      shows: ["Note: the project's own note.", "Overview: status, progress, phases, what's due.", "Tasks as a list, by date or a board; Resources; Timeline."],
+      tip: "Files you add to Resources from iCloud Drive open on every device." },
+    habit: { name: "Habit", step: 4, groups: [4, 5],
+      what: "Something you repeat: daily, on weekdays, or a few times a week.",
+      make: ["Habits in the sidebar, or an area's Habits tab.", "Point it at a goal to count towards it."],
+      shows: ["Today, to tick it off.", "The Planner, placed on your day.", "Its area's Habits tab, with the week's dots and your streak."],
+      tip: "A missed day is just a gap; the streak counts what you kept." },
+    note: { name: "Note", step: 6, groups: [6],
+      what: "Anything you write. Notes live in folders and can be filed to an area or a project.",
+      make: ["<kbd>⌘N</kbd> for a new note; <kbd>/</kbd> inside it for headings, tables, callouts and more.", "<kbd>⌘]</kbd> turns a line into a page of its own."],
+      shows: ["Notes, in its folder.", "The Note and Resources tabs of the area or project it's filed to."],
+      tip: "Type <kbd>[[</kbd> to link another note, a goal or a habit." },
+    task: { name: "Task", step: 7, groups: [7, 10],
+      what: "A line in a note with a checkbox. It stays where you wrote it, and shows up wherever it's due.",
+      make: ["Type <kbd>[ ]</kbd> at the start of a line, or press <kbd>⌘Return</kbd>.", "In its title: <kbd>@friday</kbd> day, <kbd>&lt;</kbd> deadline, <kbd>+</kbd> project, <kbd>&amp;</kbd> area, <kbd>#</kbd> tag, <kbd>p1</kbd> priority."],
+      shows: ["Today and the Planner on its day.", "Tasks, by day, project or area.", "Its project's or area's Tasks tab."],
+      tip: "<kbd>⇧⌘M</kbd> (or a swipe right on iPhone) opens every fact about a task." },
+    check: { name: "Checklist", step: 8, groups: [8],
+      what: "A box to tick that stays in its note, for packing, shopping or a quick list.",
+      make: ["Type <kbd>/check</kbd> in a note.", "Make Task turns an item into a real task when it needs a day."],
+      shows: ["Only in its note. It never fills up Tasks or the Planner."],
+      tip: "Use a checklist for steps, a task for things with a day or a project." },
+    jour: { name: "Journal", step: 9, groups: [9],
+      what: "A note for every day, inside a note for each week, month, quarter and year.",
+      make: ["<kbd>⌘D</kbd> today, <kbd>⇧⌘D</kbd> tomorrow.", "<kbd>⌃⌘W</kbd> week, <kbd>⌥⌘L</kbd> month, <kbd>⌃⌘U</kbd> quarter, <kbd>⌥⌘Y</kbd> year."],
+      shows: ["Today opens the daily note.", "Journals shows them as cards."],
+      tip: "Start a line with <kbd>&gt;&gt;</kbd> to carry it down onto the days below." },
+    tag: { name: "Tag", step: 8, groups: [8],
+      what: "A label on any line or task, like #design or #errand.",
+      make: ["Type <kbd>#</kbd> and a name anywhere in a line."],
+      shows: ["Search and coves can gather everything with a tag.", "On a task, it's one of its facts."],
+      tip: "A tag that names an area or a project offers to file the note there." }
+  };
+  const infoBox = document.getElementById("info");
+  let openKind = null;
+  function closeInfo() {
+    openKind = null;
+    infoBox.hidden = true;
+    body.classList.remove("focus");
+    groups.forEach(g => g.classList.remove("hit"));
+    kinds.forEach(k => k.classList.remove("sel"));
+  }
+  function openInfo(kind) {
+    const d = info[kind];
+    if (!d) return;
+    if (openKind === kind) { closeInfo(); return; }
+    openKind = kind;
+    const tile = kinds.find(k => k.dataset.k === kind);
+    kinds.forEach(k => k.classList.toggle("sel", k === tile));
+    const colour = tile.style.color;
+    const head = document.getElementById("infohead");
+    head.style.color = colour;
+    head.innerHTML = `<i class="ic">${tile.querySelector(".ic").innerHTML}</i><h3>${d.name}</h3>`;
+    const list = items => items.length > 1 ? `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>` : `<p>${items[0]}</p>`;
+    document.getElementById("infocols").innerHTML =
+      `<div><h4>What it is</h4><p>${d.what}</p></div>` +
+      `<div><h4>How to make one</h4>${list(d.make)}</div>` +
+      `<div><h4>Where it shows up</h4>${list(d.shows)}</div>` +
+      `<div><h4>Good to know</h4><p>${d.tip}</p></div>`;
+    infoBox.hidden = false;
+    if (body.classList.contains("whole")) {
+      body.classList.add("focus");
+      groups.forEach(g => g.classList.toggle("hit", d.groups.includes(Number(g.dataset.step))));
+    } else {
+      stop();
+      go(d.step);
+    }
+  }
+  kinds.forEach(k => {
+    k.setAttribute("role", "button");
+    k.setAttribute("tabindex", "0");
+    k.setAttribute("aria-label", `${k.querySelector("b").textContent}: show where it appears and more about it`);
+    k.addEventListener("click", () => openInfo(k.dataset.k));
+    k.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInfo(k.dataset.k); } });
+  });
+  document.getElementById("infox").addEventListener("click", closeInfo);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && openKind) closeInfo(); });
+  let saved = null;
+  try { saved = localStorage.getItem("coralmap-mode"); } catch (e) {}
+  const m = /^#step-(\d+)$/.exec(location.hash);
+  if (m) { go(Number(m[1])); setPlay(false); }
+  else if (location.hash === "#all" || saved === "whole") { setWhole(true); }
+  else { go(1); autoStart = setTimeout(play, 900); }
+}
+</script>
+<footer class="site-foot">
+  <p><a href="../index.html">Coral</a> · <a href="index.html">Help</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="mailto:support@getcoralapp.com">support@getcoralapp.com</a> · © 2026</p>
+</footer>
+</body>
+</html>
