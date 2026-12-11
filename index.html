@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coral — notes, tasks and days, in one calm place</title>
-<meta name="description" content="Coral keeps your notes, tasks, projects and habits together, around the one page that matters most: today. Private by design, for Mac and iPhone. Free, with Coral Pro for sync, the Planner and goals.">
+<meta name="description" content="Coral keeps your notes, tasks, projects and habits together, around the one page that matters most: today. Private by design, for Mac and iPhone. Free, with sync between Mac and iPhone; Coral Pro adds the Planner, the Reef and more.">
 <link rel="canonical" href="https://getcoralapp.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
@@ -176,6 +176,22 @@ figure { margin: 0; }
 .ledger dd { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
 
 /* ---------- Price ---------- */
+.compare { width: 100%; margin-top: 24px; border-collapse: collapse; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 1.45; }
+.compare thead th { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); padding: 14px 8px 10px; width: 128px; text-align: center; }
+.compare thead th.pro { color: var(--coral); }
+.compare tr.grp th { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 20px 0 6px; }
+.compare tbody tr:not(.grp) { border-top: 1px solid var(--rule-soft); }
+.compare th[scope="row"] { font-weight: 400; text-align: left; padding: 10px 12px 10px 0; color: var(--ink); }
+.compare .note { display: block; font-size: 14px; color: var(--ink-2); }
+.compare td { text-align: center; padding: 10px 8px; font-family: var(--sans); font-size: 14px; color: var(--ink-2); }
+.compare td.y { color: var(--teal); font-size: 17px; }
+.compare td.n { color: var(--ink-3); }
+.compare .pro { background: color-mix(in srgb, var(--coral) 7%, transparent); }
+.compare td.y.pro, .compare td.t.pro { color: var(--coral); font-weight: 600; }
+.price-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.price-foot p { margin: 0; }
+.price-foot strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .compare thead th { width: 84px; letter-spacing: 0.08em; } .compare td { padding: 10px 4px; } .price-foot { grid-template-columns: 1fr; } }
 .price { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .price > div { padding: 20px 22px 22px 0; }
 .price > div + div { border-left: 1px solid var(--rule); padding-left: 22px; }
@@ -458,7 +474,7 @@ footer .badges a { display: inline-block; line-height: 0; }
       <figcaption><b>Dark.</b> The same note, after dark.</figcaption>
     </figure>
   </div>
-  <p class="small-note wide">Themes and backgrounds are part of Coral Pro; light and dark are for everyone.</p>
+  <p class="small-note wide">Every theme beyond Coral’s own, your own themes, backgrounds and page pictures are part of Coral Pro; light and dark are for everyone.</p>
 </section>
 
 <!-- ================= Part IV. Private ================= -->
@@ -467,7 +483,7 @@ footer .badges a { display: inline-block; line-height: 0; }
   <h2 id="private-h">Kept to yourself</h2>
   <div>
     <p class="first">Your library lives on your devices, protected by the device’s own encryption. There is no account to make, no analytics, nothing tracked, and no Coral server for anything to be sent to.</p>
-    <p>With Coral Pro, Mac and iPhone sync through your own private iCloud, and what you write travels encrypted. Turn on Apple’s Advanced Data Protection and it’s end-to-end encrypted, so only your own devices hold the keys.</p>
+    <p>Mac and iPhone sync through your own private iCloud, free, and what you write travels encrypted. Turn on Apple’s Advanced Data Protection and it’s end-to-end encrypted, so only your own devices hold the keys.</p>
   </div>
   <div class="margin-stack">
     <div class="margin"><span class="date">Of backups</span>Make an encrypted backup of the whole library, pictures and files included, whenever you like.</div>
@@ -477,7 +493,7 @@ footer .badges a { display: inline-block; line-height: 0; }
   <figure class="plate pl engraving">
     <div class="mat">
       <svg viewBox="0 0 960 470" role="img" aria-labelledby="fig1t">
-        <title id="fig1t">Diagram: your Mac and your iPhone each hold the library. With Coral Pro they sync through your own private iCloud, your notes encrypted on the way. In the middle, where a Coral server would be, there is nothing.</title>
+        <title id="fig1t">Diagram: your Mac and your iPhone each hold the library. They sync through your own private iCloud, your notes encrypted on the way. In the middle, where a Coral server would be, there is nothing.</title>
         <defs>
           <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--hatch)" stroke-width="1.4"/></pattern>
           <pattern id="hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--hatch)" stroke-width="1"/></pattern>
@@ -508,13 +524,13 @@ footer .badges a { display: inline-block; line-height: 0; }
         </g>
         <text class="lbl" x="175" y="452" text-anchor="middle">Your Mac. The library lives here.</text>
         <text class="lbl" x="792" y="458" text-anchor="middle">Your iPhone. And here.</text>
-        <text class="lbl" x="470" y="30" text-anchor="middle">Your own private iCloud (with Coral Pro)</text>
+        <text class="lbl" x="470" y="30" text-anchor="middle">Your own private iCloud</text>
         <text class="cap" x="480" y="432" text-anchor="middle">A Coral server</text>
         <text class="lbl red" x="480" y="452" text-anchor="middle">there isn’t one</text>
         <text class="cap" x="610" y="128">encrypted on the way</text>
       </svg>
     </div>
-    <figcaption><b>What stays private.</b> Where your words go. The library lives on each device. With Coral Pro it travels between them through your own iCloud, your notes encrypted on the way, and end-to-end encrypted if you turn on Advanced Data Protection. The box in the middle is empty because there is nothing there.</figcaption>
+    <figcaption><b>What stays private.</b> Where your words go. The library lives on each device. It travels between them through your own iCloud, your notes encrypted on the way, and end-to-end encrypted if you turn on Advanced Data Protection. The box in the middle is empty because there is nothing there.</figcaption>
   </figure>
 
   <dl class="ledger wide">
@@ -531,30 +547,37 @@ footer .badges a { display: inline-block; line-height: 0; }
   <div class="part-head"><span class="sc">Price</span></div>
   <h2 id="price-h">Of the price</h2>
   <div class="wide">
-    <div class="price">
-      <div>
-        <h3>Coral</h3>
-        <p class="fig">Free</p>
-        <ul>
-          <li>Today and Journals, notes, tasks, projects, areas and habits, on each device</li>
-          <li>The Overview, your calendar and Reminders</li>
-          <li>Widgets, Quick Capture, Safari and the share sheet</li>
-          <li>Tags, checklists, built-in coves and encrypted backups</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Coral Pro</h3>
-        <p class="fig">$6.99 a month, or $49.99 a year</p>
-        <ul>
-          <li>Sync between Mac and iPhone, your notes encrypted through your own iCloud</li>
-          <li>The Planner and timeboxing</li>
-          <li>Goals and the Reef</li>
-          <li>Your own custom coves</li>
-          <li>Themes and backgrounds</li>
-        </ul>
-      </div>
+    <table class="compare">
+      <caption class="vh">What Coral and Coral Pro include</caption>
+      <thead><tr><td></td><th scope="col">Coral</th><th scope="col" class="pro">Coral Pro</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th scope="rowgroup" colspan="3">Everything you write and plan</th></tr>
+        <tr><th scope="row">Today and Journals<span class="note">A page for every day, week, month, quarter and year</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Notes<span class="note">Tables, code, pictures, tags, properties and search</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Tasks<span class="note">Dates, deadlines, repeats, priorities and a time of day</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Projects and areas</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Habits<span class="note">Streaks, amounts, and Apple Health on iPhone</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Your calendar and Reminders</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Built-in coves<span class="note">Inbox, Upcoming, Waiting on others, Someday</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Plan your year, and your year in review</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Quick Capture, Safari, the share sheet and widgets</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Sync between Mac and iPhone<span class="note">Through your own private iCloud</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Encrypted backups, import and export</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr class="grp"><th scope="rowgroup" colspan="3">Goals</th></tr>
+        <tr><th scope="row">Goals<span class="note">Each with a picture, on your year’s board</span></th><td class="t">3 goals</td><td class="t pro">Unlimited</td></tr>
+        <tr class="grp"><th scope="rowgroup" colspan="3">Pro tools</th></tr>
+        <tr><th scope="row">The Planner<span class="note">Drag tasks and events onto the hours of your day or week</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">The Reef<span class="note">See how your areas, goals and next steps connect</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Your Overview<span class="note">Move, resize, add and remove cards</span></th><td class="t">Set layout</td><td class="t pro">Arrange it</td></tr>
+        <tr><th scope="row">Coves of your own<span class="note">Saved views over anything, and Currents that collect lines</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+        <tr><th scope="row">Themes</th><td class="t">Coral theme</td><td class="t pro">All, and your own</td></tr>
+        <tr><th scope="row">Backgrounds and page pictures</th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
+      </tbody>
+    </table>
+    <div class="price-foot">
+      <p><strong>Coral Pro: $6.99 a month, or $49.99 a year.</strong> New subscribers try it free for 14 days. Prices in US dollars; they vary by country.</p>
+      <p><strong>Keep what you have.</strong> If you stop subscribing, every Pro feature released while you were subscribed stays yours. Your notes and tasks are never locked.</p>
     </div>
-    <p class="small-note">New subscribers try Coral Pro free for 14 days. Prices in US dollars; they vary by country.</p>
   </div>
 </section>
 
