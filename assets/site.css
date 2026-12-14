@@ -212,3 +212,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .theme{margin:0}
 .theme img{border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .theme figcaption{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin-top:6px;font-weight:700}
+.heroshot{position:relative}
+.herophone{position:absolute;right:56px;bottom:-50px;width:190px;z-index:2;animation:bob 6s ease-in-out infinite}
+.herophone img{border-radius:28px;border:5px solid #000;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+@media (max-width:900px){.herophone{width:130px;right:24px;bottom:-30px}}
+@media (max-width:600px){.herophone{display:none}}
+@media (prefers-reduced-motion:reduce){.herophone{animation:none}}
