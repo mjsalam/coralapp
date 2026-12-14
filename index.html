@@ -3,627 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coral — notes, tasks and days, in one calm place</title>
-<meta name="description" content="Coral keeps your notes, tasks, projects and habits together, around the one page that matters most: today. Private by design, for Mac and iPhone. Free, with sync between Mac and iPhone; Coral Pro adds the Planner, the Reef and more.">
+<title>Coral — go deeper than a to-do list</title>
+<meta name="description" content="Notes, tasks, your days, habits and goals, in one app for Mac and iPhone. On the surface, today. Underneath, the projects, goals and areas they serve. Kept in your own iCloud.">
 <link rel="canonical" href="https://getcoralapp.com/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d7f92">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
+<meta name="apple-itunes-app" content="app-id=6760260509">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coral">
 <meta property="og:url" content="https://getcoralapp.com/">
-<meta property="og:title" content="Coral — notes, tasks and days, in one calm place">
-<meta property="og:description" content="Notes, tasks, projects and habits, kept around the one page that matters most: today. Private by design, for Mac and iPhone.">
+<meta property="og:title" content="Coral — go deeper than a to-do list">
+<meta property="og:description" content="Notes, tasks, your days, habits and goals, in one app for Mac and iPhone. On the surface, today. Underneath, the projects, goals and areas they serve. Kept in your own iCloud.">
 <meta property="og:image" content="https://getcoralapp.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Coral on the Mac, open on the page for Thursday, October 22, beside the words: Your notes, tasks and days, in one calm place.">
+<meta property="og:image:alt" content="Coral on the Mac, open on the page for one day.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Coral — notes, tasks and days, in one calm place">
-<meta name="twitter:description" content="Notes, tasks, projects and habits, kept around the one page that matters most: today. Private by design, for Mac and iPhone.">
-<meta name="twitter:image" content="https://getcoralapp.com/assets/img/og-image.jpg">
-<meta name="twitter:image:alt" content="Coral on the Mac, open on the page for Thursday, October 22.">
-
-<style>
-:root {
-  --paper: #F4F1EA;
-  --ink: #1D2420;
-  --ink-2: #4A5550;
-  --ink-3: #6E756F;
-  --rule: #D9D3C6;
-  --rule-soft: #E6E1D6;
-  --coral: #AE4630;
-  --teal: #286D67;
-  --mat: #FBF9F4;
-  --mat-line: #DCD5C7;
-  --hatch: rgba(29,36,32,0.18);
-  --focus: #286D67;
-  --serif: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1C1B19; --ink: #EEEAE2; --ink-2: #B9B3A8; --ink-3: #959086;
-    --rule: #3A3834; --rule-soft: #2E2C29; --coral: #F0846A; --teal: #7ED4C1;
-    --mat: #252422; --mat-line: #3A3834; --hatch: rgba(238,234,226,0.16); --focus: #7ED4C1;
-  }
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--serif); font-size: 19px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  font-feature-settings: "onum" 1, "kern" 1;
-  overflow-x: clip;
-}
-a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--coral); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
-img { display: block; max-width: 100%; height: auto; }
-picture { display: block; }
-.sc { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-.skip { position: absolute; left: 16px; top: -60px; z-index: 10; background: var(--ink); color: var(--paper); padding: 10px 16px; font-family: var(--sans); font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 6px; }
-.skip:focus { top: 12px; color: var(--paper); }
-
-/* ---------- The book's grid ---------- */
-.leaf {
-  display: grid;
-  grid-template-columns: [full-start] minmax(16px, 1fr) [plate-start] minmax(0, 8rem) [text-start] minmax(0, 36rem) [text-end] 3rem [note-start] 13rem [note-end] minmax(0, 8rem) [plate-end] minmax(16px, 1fr) [full-end];
-}
-.leaf > * { grid-column: text; }
-.wide { grid-column: text-start / note-end !important; }
-.note-col { grid-column: note !important; }
-.pl { grid-column: plate-start / plate-end !important; }
-
-/* ---------- Running head ---------- */
-.running { border-bottom: 1px solid var(--rule); padding: 18px 0 14px; }
-.running .inner { grid-column: plate-start / plate-end; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--ink-3); }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 16px; }
-.wordmark img { width: 26px; height: 26px; }
-
-/* ---------- Title page ---------- */
-.title-page { padding: 76px 0 30px; }
-.title-page .kicker { color: var(--coral); margin: 0 0 22px; }
-.title-page h1 { font-weight: 400; font-size: clamp(42px, 7.4vw, 94px); line-height: 1.02; letter-spacing: -0.025em; margin: 0; max-width: 13ch; }
-.title-page h1 em { color: var(--ink-2); }
-.lede { font-size: 21px; line-height: 1.55; margin: 30px 0 0; max-width: 32rem; }
-.epigraph { margin: 30px 0 0; padding-left: 18px; border-left: 2px solid var(--coral); font-style: italic; font-size: 22px; color: var(--ink-2); }
-.epigraph p { margin: 0; }
-.title-aside { align-self: end; color: var(--ink-2); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
-.title-aside img { width: 104px; height: 104px; margin-bottom: 14px; }
-.title-aside p { margin: 0 0 8px; }
-
-/* ---------- Store buttons ---------- */
-.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 32px 0 0; font-family: var(--sans); font-size: 15px; }
-.store { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 18px; border-radius: 10px; font-weight: 500; text-decoration: none; line-height: 1.2; }
-a.store { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
-a.store:hover { background: var(--coral); border-color: var(--coral); color: var(--paper); }
-.store.soon { border: 1px dashed var(--ink-3); color: var(--ink-2); cursor: default; }
-.stores .terms { color: var(--ink-3); font-size: 13px; }
-
-/* ---------- Plates ---------- */
-figure { margin: 0; }
-.plate { margin-top: 44px; }
-.mat { background: var(--mat); border: 1px solid var(--mat-line); padding: clamp(8px, 1.8vw, 22px); }
-.mat img { border: 1px solid var(--rule-soft); width: 100%; }
-.plate figcaption { margin-top: 11px; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 46rem; }
-.plate figcaption b { font-weight: 400; font-variant: small-caps; letter-spacing: 0.06em; color: var(--ink); margin-right: 4px; font-size: 17px; }
-.phone .mat { padding: clamp(8px, 1.2vw, 14px); }
-.phone img { border-radius: 22px; border-color: var(--rule); }
-
-.spread { display: grid; gap: 30px 26px; margin-top: 44px; }
-.spread .plate { margin-top: 0; }
-.spread.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.spread.pair { grid-template-columns: minmax(0, 3.3fr) minmax(0, 1fr); align-items: start; }
-.spread.calm3 { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,2.6fr); align-items: start; }
-
-/* the widget: a small real render beside its words */
-.widget-row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: center; margin-top: 44px; }
-.widget-row .plate { margin-top: 0; }
-.widget-row .mat img { border-radius: 30px; border: none; }
-.widget-row p { margin: 0; font-size: 16.5px; color: var(--ink-2); }
-
-/* ---------- Marginalia ---------- */
-.margin { grid-column: note; font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 6px; align-self: start; }
-.margin .date { display: block; color: var(--coral); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 3px; }
-.margin-stack { grid-column: note; align-self: start; }
-.margin-stack .margin + .margin { margin-top: 20px; }
-
-/* ---------- Parts ---------- */
-.part { padding: 96px 0 0; }
-.part-head { border-top: 1px solid var(--ink); padding-top: 14px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.part-head .sc { color: var(--coral); }
-.part-head .folio { color: var(--ink-3); font-style: italic; font-size: 14px; }
-.part h2 { font-weight: 400; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.022em; margin: 0 0 20px; max-width: 16ch; }
-.part p { margin: 0 0 1em; hyphens: auto; -webkit-hyphens: auto; }
-.part p.first::first-letter { float: left; font-size: 3.6em; line-height: 0.86; padding: 6px 10px 0 0; color: var(--coral); }
-.part h3 { font-weight: 400; font-size: 26px; letter-spacing: -0.01em; margin: 72px 0 6px; }
-.part .h3-lede { color: var(--ink-2); font-size: 17px; max-width: 40rem; margin: 0; }
-
-/* ---------- Contents ---------- */
-.contents { padding: 70px 0 0; }
-.toc { list-style: none; margin: 0; padding: 0; }
-.toc li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
-.toc .num { width: 4.4em; white-space: nowrap; flex: none; color: var(--coral); font-variant: small-caps; letter-spacing: 0.04em; }
-.toc a { color: var(--ink); text-decoration: none; }
-.toc a:hover { color: var(--coral); }
-.toc .lead { flex: 1; border-bottom: 1px dotted var(--ink-3); transform: translateY(-5px); opacity: 0.5; min-width: 12px; }
-.toc .pls { color: var(--ink-3); font-size: 15px; font-style: italic; white-space: nowrap; }
-
-/* ---------- Figure 1: the engraving ---------- */
-.engraving svg { width: 100%; height: auto; display: block; color: var(--ink); }
-.engraving text { font-family: var(--serif); fill: var(--ink); }
-.engraving .lbl { font-size: 15px; font-style: italic; }
-.engraving .cap { font-size: 11px; font-family: var(--sans); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-2); }
-.engraving .ct { font-family: var(--mono); font-size: 10.5px; fill: var(--teal); }
-.engraving .red { fill: var(--coral); }
-
-/* ---------- Ledger (privacy) ---------- */
-.ledger { margin: 34px 0 0; border-top: 1px solid var(--ink); }
-.ledger div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
-.ledger dt { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding-top: 3px; }
-.ledger dt i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
-.ledger dd { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
-
-/* ---------- Price ---------- */
-.compare { width: 100%; margin-top: 24px; border-collapse: collapse; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 1.45; }
-.compare thead th { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); padding: 14px 8px 10px; width: 128px; text-align: center; }
-.compare thead th.pro { color: var(--coral); }
-.compare tr.grp th { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 20px 0 6px; }
-.compare tbody tr:not(.grp) { border-top: 1px solid var(--rule-soft); }
-.compare th[scope="row"] { font-weight: 400; text-align: left; padding: 10px 12px 10px 0; color: var(--ink); }
-.compare .note { display: block; font-size: 14px; color: var(--ink-2); }
-.compare td { text-align: center; padding: 10px 8px; font-family: var(--sans); font-size: 14px; color: var(--ink-2); }
-.compare td.y { color: var(--teal); font-size: 17px; }
-.compare td.n { color: var(--ink-3); }
-.compare .pro { background: color-mix(in srgb, var(--coral) 7%, transparent); }
-.compare td.y.pro, .compare td.t.pro { color: var(--coral); font-weight: 600; }
-.price-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.price-foot p { margin: 0; }
-.price-foot strong { color: var(--ink); font-weight: 600; }
-@media (max-width: 640px) { .compare thead th { width: 84px; letter-spacing: 0.08em; } .compare td { padding: 10px 4px; } .price-foot { grid-template-columns: 1fr; } }
-.price { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-.price > div { padding: 20px 22px 22px 0; }
-.price > div + div { border-left: 1px solid var(--rule); padding-left: 22px; }
-.price h3 { font-weight: 400; font-size: 26px; margin: 0 0 4px; }
-.price .fig { font-size: 15px; color: var(--coral); font-family: var(--sans); font-weight: 600; margin: 0 0 12px; }
-.price ul { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.price li { padding: 4px 0 4px 18px; position: relative; }
-.price li::before { content: "–"; position: absolute; left: 0; color: var(--ink-3); }
-.small-note { font-size: 14px; color: var(--ink-3); font-style: italic; margin: 12px 0 0; }
-
-/* ---------- Colophon & footer ---------- */
-.colophon { padding: 110px 0 30px; }
-.colophon .orn { color: var(--coral); font-size: 22px; letter-spacing: 0.6em; margin-bottom: 16px; }
-.colophon h2 { font-weight: 400; font-variant: small-caps; letter-spacing: 0.12em; font-size: 20px; margin: 0 0 12px; }
-.colophon p { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 0 0 0.9em; font-style: italic; }
-footer.leaf { border-top: 1px solid var(--rule); padding: 22px 0 40px; margin-top: 40px; }
-footer .inner { grid-column: plate-start / plate-end; display: flex; flex-wrap: wrap; gap: 8px 26px; font-family: var(--sans); font-size: 13px; color: var(--ink-3); }
-footer .inner a { color: var(--ink-2); text-decoration: none; }
-footer .inner a:hover { color: var(--coral); }
-footer .inner .end { margin-left: auto; }
-footer .badges { grid-column: plate-start / plate-end; margin-bottom: 18px; }
-footer .badges a { display: inline-block; line-height: 0; }
-
-/* ---------- Narrow ---------- */
-@media (max-width: 960px) {
-  .leaf { grid-template-columns: [full-start] 16px [plate-start text-start note-start] minmax(0, 1fr) [text-end note-end plate-end] 16px [full-end]; }
-  .leaf > *, .wide, .pl, .note-col, .margin, .margin-stack { grid-column: text !important; }
-  .running .inner, footer .inner { grid-column: text !important; }
-  .margin { border-top: none; border-left: 2px solid var(--rule); padding: 2px 0 2px 12px; margin: 4px 0 18px; }
-  .title-page { padding: 44px 0 20px; }
-  .title-aside { margin-top: 28px; display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; }
-  .title-aside img { width: 72px; height: 72px; margin: 0; }
-  .spread.pair { grid-template-columns: 1fr; }
-  .spread.pair .phone { width: min(62%, 280px); }
-  .spread.calm3 { grid-template-columns: 1fr 1fr; }
-  .spread.calm3 > :last-child { grid-column: 1 / -1; }
-  .part { padding-top: 72px; }
-  .part h3 { margin-top: 56px; }
-}
-@media (max-width: 640px) {
-  .running .tag { display: none; }
-}
-@media (max-width: 560px) {
-  body { font-size: 18px; }
-  .lede { font-size: 19px; }
-  .epigraph { font-size: 20px; }
-  .spread.two { grid-template-columns: 1fr; }
-  .spread.calm3 { gap: 22px 12px; }
-  .widget-row { grid-template-columns: 1fr; }
-  .widget-row .plate { width: min(70%, 250px); }
-  .ledger div { grid-template-columns: 1fr; gap: 4px; }
-  .price { grid-template-columns: 1fr; }
-  .price > div + div { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; }
-  footer .inner .end { margin-left: 0; }
-  .toc .pls { display: none; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the contents</a>
-
-<header class="running leaf">
-  <div class="inner">
-    <a class="wordmark" href="#top">
-      <img src="assets/img/favicon-32.png" srcset="assets/img/favicon-32.png 1x, assets/img/icon-192.png 2x" width="26" height="26" alt="">
-      Coral
-    </a>
-    <span class="sc tag">An almanac for Mac &amp; iPhone &nbsp;·&nbsp; Volume 1.1</span>
-  </div>
-</header>
-
-<main id="main" tabindex="-1">
-
-<!-- ================= Title page ================= -->
-<section class="title-page leaf" id="top" aria-labelledby="title">
-  <div>
-        <p class="sc kicker">See the reef. Tend the day.</p>
-        <h1 id="title">Your notes, tasks and days, <em>in one calm place.</em></h1>
-    <p class="lede">Notes, tasks, projects and habits, kept around the one page that matters most: today. For Mac and iPhone. Free to use.</p>
-    <blockquote class="epigraph"><p>Small actions. Compound change.</p></blockquote>
-    <div class="stores" data-stores>
-      <span class="store soon">Coming soon to the App Store</span>
-      <span class="terms">Free · Coral Pro from $6.99 a month</span>
-    </div>
-  </div>
-  <aside class="title-aside note-col" aria-label="About Coral 1.1">
-    <img src="assets/img/app-icon-208.png" width="104" height="104" alt="The Coral app icon: a branch of coral on pale sea-green">
-    <div>
-      <p><span class="sc" style="color:var(--coral)">Version 1.1</span><br>Coral 1.1, for Mac and iPhone.</p>
-      <p>No account. No ads. No tracking. Kept on your own devices.</p>
-    </div>
-  </aside>
-
-  <figure class="plate pl">
-    <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-today-800.webp 800w, assets/img/mac-today-1100.webp 1100w, assets/img/mac-today-1600.webp 1600w, assets/img/mac-today-2200.webp 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px"><img src="assets/img/mac-today-1100.jpg" srcset="assets/img/mac-today-800.jpg 800w, assets/img/mac-today-1100.jpg 1100w, assets/img/mac-today-1600.jpg 1600w, assets/img/mac-today-2200.jpg 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px" width="1100" height="688" alt="Coral on the Mac, open on the page for Thursday, October 22: seven habits as chips, a line written for the day, five tasks with their times and projects, a picture of four paint samples, and the day’s hours down the right, with lunch and a pottery class among the tasks." fetchpriority="high" decoding="async"></picture></div>
-    <figcaption><b>Today.</b> The day’s page, Thursday the twenty-second. Seven habits, a line for the day, five tasks with their times, the paint samples for a wall, and the hours still free.</figcaption>
-  </figure>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layer water" aria-hidden="true"></div>
+<div class="layer rays" aria-hidden="true"><i></i></div>
+<div class="layer snow" aria-hidden="true"><i></i></div>
+<div class="layer bubbles" aria-hidden="true"><span style="left:4%;width:8px;height:8px;animation-duration:11s;animation-delay:0s"></span><span style="left:9%;width:5px;height:5px;animation-duration:8s;animation-delay:3s"></span><span style="left:14%;width:12px;height:12px;animation-duration:13s;animation-delay:1s"></span><span style="left:80%;width:10px;height:10px;animation-duration:12s;animation-delay:2s"></span><span style="left:88%;width:6px;height:6px;animation-duration:9s;animation-delay:5s"></span><span style="left:95%;width:5px;height:5px;animation-duration:7s;animation-delay:1s"></span></div>
+<div class="layer vignette" aria-hidden="true"></div>
+<div class="page"><div class="surface"><div class="waveline" aria-hidden="true"><svg viewBox="0 0 2400 28" preserveAspectRatio="none"><path d="M0 14 Q 75 0 150 14 T 300 14 T 450 14 T 600 14 T 750 14 T 900 14 T 1050 14 T 1200 14 T 1350 14 T 1500 14 T 1650 14 T 1800 14 T 1950 14 T 2100 14 T 2250 14 T 2400 14 V28 H0Z" fill="rgba(220,255,250,.35)"/></svg></div>
+<header class="wrap top"><a class="brand" href="#top"><img src="assets/img/app-icon-208.png" alt="" width="32" height="32">Coral</a>
+<nav aria-label="Main"><a class="hide-s" href="#today">Features</a><a class="hide-s" href="#connects">How it connects</a><a href="pricing.html">Pricing</a><a class="hide-s" href="#roadmap">Roadmap</a><a href="help/">Help</a><a class="btn coral small" data-store href="https://apps.apple.com/app/id6760260509">Download</a></nav></header></div>
+<aside class="gauge" aria-hidden="true"><div class="track"></div><div class="tick" style="top:0%;width:10px"></div><div class="tick" style="top:25%;width:6px"></div><div class="tick" style="top:50%;width:10px"></div><div class="tick" style="top:75%;width:6px"></div><div class="tick" style="top:100%;width:10px"></div><div class="mk"></div><div class="num">0 m</div><div class="zone">SUNLIT</div></aside>
+<main id="main">
+<section class="wrap hero" id="top" data-depth="0">
+<span class="marker">0 m · THE SURFACE</span>
+<h1>Go deeper than a <em style="white-space:nowrap">to‑do list.</em></h1>
+<p>On the surface: today’s note and tasks. Underneath: the projects, goals and areas of your life they serve. Coral holds all of it, on your Mac and iPhone.</p>
+<div class="ctas" id="download"><a class="btn coral" data-store href="https://apps.apple.com/app/id6760260509"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.2zM14 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a><span class="note">Free · Pro from $6.99 a month</span></div>
 </section>
+<div class="wrap"><div class="tilt"><picture><source type="image/webp" srcset="assets/img/mac-today-800.webp 800w, assets/img/mac-today-1100.webp 1100w, assets/img/mac-today-1600.webp 1600w, assets/img/mac-today-2200.webp 2200w" sizes="(max-width: 1240px) 92vw, 1080px"><img src="assets/img/mac-today-1600.jpg" srcset="assets/img/mac-today-800.jpg 800w, assets/img/mac-today-1100.jpg 1100w, assets/img/mac-today-1600.jpg 1600w, assets/img/mac-today-2200.jpg 2200w" sizes="(max-width: 1240px) 92vw, 1080px" width="1600" height="1000" alt="Coral on the Mac, open on today’s page: the day’s note with its tasks, the calendar and habits beside it." fetchpriority="high"></picture></div></div>
+<p class="cue" aria-hidden="true">↓ take a breath, and scroll</p>
+<section class="wrap depth emerge" data-depth="10" id="today">
+<div class="text"><span class="marker">&minus;10 m</span><span class="kicker">TODAY</span><h2>A page for every day.</h2><p>Your note, what’s due, the calendar and your habits, together. Write and plan in the same place. Weeks, months and years get pages too.</p></div>
+<div class="shot"><picture><source type="image/webp" srcset="assets/img/mac-today-800.webp 800w, assets/img/mac-today-1100.webp 1100w, assets/img/mac-today-1600.webp 1600w, assets/img/mac-today-2200.webp 2200w" sizes="(max-width: 900px) 92vw, 680px"><img src="assets/img/mac-today-1600.jpg" srcset="assets/img/mac-today-800.jpg 800w, assets/img/mac-today-1100.jpg 1100w, assets/img/mac-today-1600.jpg 1600w, assets/img/mac-today-2200.jpg 2200w" sizes="(max-width: 900px) 92vw, 680px" width="1600" height="1000" alt="Today on the Mac" loading="lazy" decoding="async"></picture><div class="phone"><picture><source type="image/webp" srcset="assets/img/phone-today-330.webp 330w, assets/img/phone-today-480.webp 480w, assets/img/phone-today-660.webp 660w" sizes="170px"><img src="assets/img/phone-today-480.jpg" srcset="assets/img/phone-today-330.jpg 330w, assets/img/phone-today-480.jpg 480w, assets/img/phone-today-660.jpg 660w" sizes="170px" width="660" height="1434" alt="Today on iPhone" loading="lazy" decoding="async"></picture></div></div></section>
 
-<!-- ================= Contents ================= -->
-<section class="contents leaf" aria-labelledby="toc-h">
-  <div>
-    <h2 class="sc" id="toc-h" style="color:var(--ink-3);margin:0 0 12px">Contents</h2>
-    <ol class="toc">
-      <li><a href="#calm">A space to think</a></li>
-      <li><a href="#depth">The depth under the calm</a></li>
-      <li><a href="#colour">In colour</a></li>
-      <li><a href="#private">Kept to yourself</a></li>
-      <li><a href="#price">Price</a></li>
-    </ol>
-  </div>
-  <div class="margin"><span class="date">About these pictures</span>Every picture is Coral itself, on a Mac and an iPhone, filled with an invented October.</div>
+<section class="wrap depth emerge flip" data-depth="40">
+<div class="text"><span class="marker">&minus;40 m</span><span class="kicker">PROJECTS &amp; TASKS</span><h2>Tasks live in your notes.</h2><p>Type a task where you’re thinking. Dates, repeats and priorities come with it, and every list stays in sync.</p></div>
+<div class="shot"><picture><source type="image/webp" srcset="assets/img/mac-tasks-560.webp 560w, assets/img/mac-tasks-800.webp 800w, assets/img/mac-tasks-1100.webp 1100w, assets/img/mac-tasks-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="assets/img/mac-tasks-1100.jpg" srcset="assets/img/mac-tasks-560.jpg 560w, assets/img/mac-tasks-800.jpg 800w, assets/img/mac-tasks-1100.jpg 1100w, assets/img/mac-tasks-1600.jpg 1600w" sizes="(max-width: 900px) 92vw, 680px" width="1600" height="1000" alt="Tasks on the Mac" loading="lazy" decoding="async"></picture><div class="phone"><picture><source type="image/webp" srcset="assets/img/phone-tasks-330.webp 330w, assets/img/phone-tasks-480.webp 480w, assets/img/phone-tasks-660.webp 660w" sizes="170px"><img src="assets/img/phone-tasks-480.jpg" srcset="assets/img/phone-tasks-330.jpg 330w, assets/img/phone-tasks-480.jpg 480w, assets/img/phone-tasks-660.jpg 660w" sizes="170px" width="660" height="1434" alt="Tasks on iPhone" loading="lazy" decoding="async"></picture></div></div></section>
+
+<section class="wrap depth emerge" data-depth="120">
+<div class="text"><span class="marker">&minus;120 m</span><span class="kicker">THE PLANNER · PRO</span><h2>Every hour, accounted for.</h2><p>Drag tasks onto your day and week. See what fits before the day decides for you.</p></div>
+<div class="shot"><picture><source type="image/webp" srcset="assets/img/mac-planner-560.webp 560w, assets/img/mac-planner-800.webp 800w, assets/img/mac-planner-1100.webp 1100w, assets/img/mac-planner-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="assets/img/mac-planner-1100.jpg" srcset="assets/img/mac-planner-560.jpg 560w, assets/img/mac-planner-800.jpg 800w, assets/img/mac-planner-1100.jpg 1100w, assets/img/mac-planner-1600.jpg 1600w" sizes="(max-width: 900px) 92vw, 680px" width="1600" height="1000" alt="The Planner on the Mac, a week laid out hour by hour" loading="lazy" decoding="async"></picture></div></section>
+
+<section class="wrap sec emerge" id="connects" data-depth="250">
+<div class="sec-head"><span class="marker">&minus;250 m</span><span class="kicker">HOW IT CONNECTS</span><h2>Follow one task all the way down.</h2><p>Every small thing in Coral can say why it’s there. Take one line from today’s note and sink with it.</p></div>
+<div class="connect"><ol class="levels"><li data-at="&minus;10 m" data-h="It starts as a line in today’s note." data-b="You typed it while thinking about the week. Coral made it a task with a day and a time, and it shows in Today, Upcoming and the Planner."><div class="rail" aria-hidden="true"><span class="dot"></span><span class="ln"></span></div><button type="button"><small>TASK</small><span>Call the plumber about the boiler</span></button></li><li data-at="&minus;40 m" data-h="It belongs to a project." data-b="The task sits in the Kitchen refresh project with the rest of its steps, its notes and its own page, so nothing about the kitchen is scattered."><div class="rail" aria-hidden="true"><span class="dot"></span><span class="ln"></span></div><button type="button"><small>PROJECT</small><span>Kitchen refresh</span></button></li><li data-at="&minus;120 m" data-h="The project moves a goal." data-b="Goals carry a picture and a date on your year’s board. Coral shows which projects move each goal, and which goals have nothing moving them."><div class="rail" aria-hidden="true"><span class="dot"></span><span class="ln"></span></div><button type="button"><small>GOAL</small><span>A kitchen we actually cook in</span></button></li><li data-at="&minus;250 m" data-h="The goal lives in an area of your life." data-b="Areas are the parts of life you keep up: Home, Health, Work, People. Each one gathers its goals, projects, notes and habits."><div class="rail" aria-hidden="true"><span class="dot"></span><span class="ln"></span></div><button type="button"><small>AREA</small><span>Home</span></button></li><li data-at="&minus;400 m" data-h="And the Reef draws it all." data-b="Every area, the goals inside it and the next step for each, on one living map. So a phone call on a Thursday still knows why it matters."><div class="rail" aria-hidden="true"><span class="dot"></span><span class="ln"></span></div><button type="button"><small>THE REEF</small><span>Everything, on one map</span></button></li></ol>
+<div class="explain" aria-live="polite"><span class="marker" id="c-at">&minus;10 m · 1 of 5</span><h3 id="c-h">It starts as a line in today’s note.</h3><p id="c-b">You typed it while thinking about the week. Coral made it a task with a day and a time, and it shows in Today, Upcoming and the Planner.</p>
+<div class="row"><button type="button" class="btn ghost" id="c-up">Up</button><button type="button" class="btn coral" id="c-next">Deeper</button></div>
+<a class="link" href="help/how-coral-fits-together.html">See the full map: how Coral fits together</a></div></div></section>
+<section class="wrap depth emerge flip" data-depth="400">
+<div class="text"><span class="marker">&minus;400 m</span><span class="kicker">THE REEF · PRO</span><h2>Where it all connects.</h2><p>Areas, the goals inside them, the projects that move them, and the next step for each, on one living map. Down here, it glows.</p></div>
+<div class="shot glow"><picture><source type="image/webp" srcset="assets/img/mac-reef-560.webp 560w, assets/img/mac-reef-800.webp 800w, assets/img/mac-reef-1100.webp 1100w, assets/img/mac-reef-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 680px"><img src="assets/img/mac-reef-1100.jpg" srcset="assets/img/mac-reef-560.jpg 560w, assets/img/mac-reef-800.jpg 800w, assets/img/mac-reef-1100.jpg 1100w, assets/img/mac-reef-1600.jpg 1600w" sizes="(max-width: 900px) 92vw, 680px" width="1600" height="1000" alt="The Reef: areas, goals and next steps on one map" loading="lazy" decoding="async"></picture></div></section>
+
+<section class="wrap sec emerge" id="roadmap" data-depth="700">
+<div class="sec-head"><span class="marker">&minus;700 m</span><span class="kicker">STILL GROWING</span><h2>Reefs grow. So does Coral.</h2><p>Here’s what’s being built, and what’s next. The ideas at the bottom are still open: tell us which ones you’d use.</p></div>
+<div class="cols"><div class="card"><h3>BEING BUILT</h3><p class="sub">Coming in the next updates</p><ul><li><b>Habit types</b><span>Check, Number and Choice habits, with insights.</span></li><li><b>Goals as photo cards</b><span>Your goals as a wall of pictures.</span></li><li><b>A calmer Tasks sidebar</b><span>A quieter, simpler column.</span></li><li><b>Settings that follow you</b><span>Your preferences sync between Mac and iPhone.</span></li><li><b>Share a goal as a picture</b><span>Send a goal or your year plan as an image.</span></li></ul></div><div class="card"><h3>UP NEXT</h3><p class="sub">After that</p><ul><li><b>Today and Upcoming in Tasks</b><span>Two new views in the Tasks list.</span></li><li><b>Drag a task onto a day</b><span>Reschedule from the week strip or the mini calendar.</span></li><li><b>Projects as a timeline</b><span>One list of projects, with a Timeline view.</span></li><li><b>Your photos in the year review</b><span>Connect Photos and the review fills itself.</span></li><li><b>A new iPhone keyboard bar</b><span>Named buttons that know when you’re on a task.</span></li></ul></div></div>
+<div class="card vote"><div class="head"><h3>EXPLORING · YOUR VOTE DECIDES</h3><span class="status" aria-live="polite">One vote per idea, no account needed</span></div><ul class="ideas"><li><button type="button" data-idea="ai" data-name="AI that does things in Coral" aria-pressed="false" aria-label="Vote for AI that does things in Coral"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>AI that does things in Coral</b><span>Ask Claude, ChatGPT or a local model to file, plan and tidy for you.</span></div></li><li><button type="button" data-idea="web" data-name="Publish notes as a website" aria-pressed="false" aria-label="Vote for Publish notes as a website"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>Publish notes as a website</b><span>Turn an area, a folder or a note into pages you can share.</span></div></li><li><button type="button" data-idea="ipad" data-name="Coral for iPad" aria-pressed="false" aria-label="Vote for Coral for iPad"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>Coral for iPad</b><span>The full app on the big screen, with the Pencil.</span></div></li><li><button type="button" data-idea="diary" data-name="The Planner as a diary" aria-pressed="false" aria-label="Vote for The Planner as a diary"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>The Planner as a diary</b><span>Your days laid out like the pages of a paper planner.</span></div></li><li><button type="button" data-idea="blocks" data-name="Build pages from Coral’s pieces" aria-pressed="false" aria-label="Vote for Build pages from Coral’s pieces"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>Build pages from Coral’s pieces</b><span>Put live tasks, habits and goals anywhere inside a note.</span></div></li><li><button type="button" data-idea="deleted" data-name="Recently Deleted for everything" aria-pressed="false" aria-label="Vote for Recently Deleted for everything"><span class="tri" aria-hidden="true">▲</span><span class="lbl">Vote</span></button><div><b>Recently Deleted for everything</b><span>Bring back a project, goal or habit, not just notes.</span></div></li></ul>
+<p class="sub" style="margin-top:12px">Something missing? <a class="link" href="mailto:support@getcoralapp.com?subject=Coral%20idea">Suggest a feature</a></p></div></section>
+<section class="wrap sec seabed emerge" id="private" data-depth="1000">
+<span class="marker">&minus;1,000 m · THE SEABED</span>
+<h2>Kept in your own iCloud. No Coral server at all.</h2>
+<p>Sync between Mac and iPhone is free and travels encrypted. Turn on Apple’s Advanced Data Protection and it’s end-to-end encrypted: only your devices hold the keys. <a class="link" href="privacy.html">Read the privacy policy</a></p>
+<div id="price" style="width:100%;display:flex;justify-content:center"><div class="compare"><table><caption class="sr">What’s in Coral and Coral Pro</caption>
+<thead><tr><td></td><th scope="col"><span class="plan">Coral</span><span class="price">Free</span></th><th scope="col" class="pro"><span class="plan">Coral Pro</span><span class="price">$6.99<small>/month</small></span><span class="alt">or $49.99 a year</span></th></tr></thead>
+<tbody>
+<tr><th colspan="3" scope="colgroup">Everything you write and plan</th></tr>
+<tr class="r"><th scope="row">Today and Journals<span>A page for every day, week, month, quarter and year</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Notes<span>Tables, code, pictures, tags, properties and search</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Tasks<span>Dates, deadlines, repeats, priorities and a time of day</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Projects and areas</th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Habits<span>Streaks, amounts, and Apple Health on iPhone</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Your calendar and Reminders</th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Built-in coves<span>Inbox, Upcoming, Waiting on others, Someday</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Plan your year, and your year in review</th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Quick Capture, Safari, the share sheet and widgets</th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Sync between Mac and iPhone<span>Through your own private iCloud</span></th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Encrypted backups, import and export</th><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr><th colspan="3" scope="colgroup">Goals</th></tr>
+<tr class="r"><th scope="row">Goals<span>Each with a picture, on your year’s board</span></th><td>3 goals</td><td>Unlimited</td></tr>
+<tr><th colspan="3" scope="colgroup">Pro tools</th></tr>
+<tr class="r"><th scope="row">The Planner<span>Drag tasks and events onto the hours of your day or week</span></th><td class="n"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">The Reef<span>See how your areas, goals and next steps connect</span></th><td class="n"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Your Overview<span>Move, resize, add and remove cards</span></th><td>Set layout</td><td>Arrange it</td></tr>
+<tr class="r"><th scope="row">Coves of your own<span>Saved views over anything, and Currents that collect lines</span></th><td class="n"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+<tr class="r"><th scope="row">Themes</th><td>Coral theme</td><td>All, and your own</td></tr>
+<tr class="r"><th scope="row">Backgrounds and page pictures</th><td class="n"><span aria-hidden="true">–</span><span class="sr">Not included</span></td><td class="y p"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr>
+</tbody></table>
+<p class="fine">Coral Pro is a subscription, with a 14-day free trial for new subscribers. Prices are in US dollars and vary by country. Cancel any time.</p></div></div>
+<a class="btn coral" data-store href="https://apps.apple.com/app/id6760260509"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.2zM14 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
 </section>
-
-<!-- ================= Part I. Calm ================= -->
-<section class="part leaf" id="calm" aria-labelledby="calm-h">
-  <div class="part-head"><span class="sc">A space to think</span></div>
-  <h2 id="calm-h">A space to think</h2>
-  <div>
-    <p class="first">Every day has its own page, and Coral opens on it. Write, capture what occurs to you, tick what’s done. The day keeps a log of what actually happened. In Journals, the week, the month, the quarter and the year each have a page of their own, plain notes you move between in a tap, and open tasks, with any line you start with &ldquo;&gt;&gt;&rdquo;, carry down to the pages below.</p>
-    <p>Notes hold the work itself: headings, lists, checklists, tables, code, callouts, pictures and links. Any line can become a task without leaving the page, and a checklist stays in its note, out of your task lists. #Tags, folders, properties and full-text search keep it all findable.</p>
-  </div>
-  <div class="margin-stack">
-    <div class="margin"><span class="date">Oct 22 · 7:30</span>Stretch, and coffee on the step. Done, and struck through.</div>
-    <div class="margin"><span class="date">Oct 22 · 9:00</span>Lookbook, spreads four to six, until eleven. Then call Lumen &amp; Oak about the proofs.</div>
-  </div>
-
-  <div class="spread calm3 pl">
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-today-330.webp 330w, assets/img/phone-today-480.webp 480w, assets/img/phone-today-660.webp 660w" sizes="(max-width: 960px) 44vw, 230px"><img src="assets/img/phone-today-480.jpg" srcset="assets/img/phone-today-330.jpg 330w, assets/img/phone-today-480.jpg 480w, assets/img/phone-today-660.jpg 660w" sizes="(max-width: 960px) 44vw, 230px" width="480" height="1043" alt="Today on iPhone, Thursday October 22: the plan, do and review line, habits as chips, the day’s line about the brackets, and five tasks with times, projects and priorities." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> The same day, in your pocket.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-editor-330.webp 330w, assets/img/phone-editor-480.webp 480w, assets/img/phone-editor-660.webp 660w" sizes="(max-width: 960px) 44vw, 230px"><img src="assets/img/phone-editor-480.jpg" srcset="assets/img/phone-editor-330.jpg 330w, assets/img/phone-editor-480.jpg 480w, assets/img/phone-editor-660.jpg 660w" sizes="(max-width: 960px) 44vw, 230px" width="480" height="1043" alt="A note on iPhone titled Studio layout plan, filed under the Studio Cleanup project, with a paragraph about the shelf wall and a pencil sketch of the shelves." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>A note.</b> A plan, with its sketch.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-editor-560.webp 560w, assets/img/mac-editor-800.webp 800w, assets/img/mac-editor-1100.webp 1100w, assets/img/mac-editor-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 600px"><img src="assets/img/mac-editor-800.jpg" srcset="assets/img/mac-editor-560.jpg 560w, assets/img/mac-editor-800.jpg 800w, assets/img/mac-editor-1100.jpg 1100w, assets/img/mac-editor-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 600px" width="800" height="500" alt="The same note on the Mac, beside the Notes list: Studio layout plan, its area and project shown as properties, a paragraph, the sketch of the shelf wall, and a few lines on the shelves to come." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On the Mac.</b> The same note at the desk. Its area and project sit on it as properties, and the sketch sits in the text.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= Part II. Depth ================= -->
-<section class="part leaf" id="depth" aria-labelledby="depth-h">
-  <div class="part-head"><span class="sc">The depth under the calm</span></div>
-  <h2 id="depth-h">The depth under the calm</h2>
-  <div>
-    <p class="first">Quiet on the surface, a great deal underneath: tasks with dates, deadlines and repeat rules, projects in phases, a planner for the hours, habits counted in amounts, coves that gather what matters, a board you arrange, and a map of how it all fits. <a href="help/how-coral-fits-together.html">Watch how the pieces fit together&nbsp;›</a></p>
-  </div>
-  <div class="margin"><span class="date">For the newly arrived</span>On the Mac, Coral imports from Todoist, OmniFocus and Things, with a preview first and Undo after.</div>
-
-  <h3 class="wide">Of tasks</h3>
-  <p class="h3-lede wide">Dates, deadlines, repeat rules, priorities and tags are simple properties on each task. Deleted something by mistake? Undo it, or find it in Recently Deleted.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-tasks-560.webp 560w, assets/img/mac-tasks-800.webp 800w, assets/img/mac-tasks-1100.webp 1100w, assets/img/mac-tasks-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-tasks-800.jpg" srcset="assets/img/mac-tasks-560.jpg 560w, assets/img/mac-tasks-800.jpg 800w, assets/img/mac-tasks-1100.jpg 1100w, assets/img/mac-tasks-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="Tasks on the Mac in a saved view called Due this week: six tasks grouped under Studio Cleanup, Autumn Lookbook, 10K Training and no project, each with its due day." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Tasks.</b> Due this week, grouped by project.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-tasks-330.webp 330w, assets/img/phone-tasks-480.webp 480w, assets/img/phone-tasks-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-tasks-480.jpg" srcset="assets/img/phone-tasks-330.jpg 330w, assets/img/phone-tasks-480.jpg 480w, assets/img/phone-tasks-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="The same view of tasks due this week on iPhone, shown as a list." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> The same, in the hand.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="wide">Of projects</h3>
-  <p class="h3-lede wide">Group tasks into projects, with phases and a timeline, and projects into the areas of your life. A project&rsquo;s page is its own note, with its timeline and progress beside it.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-project-560.webp 560w, assets/img/mac-project-800.webp 800w, assets/img/mac-project-1100.webp 1100w, assets/img/mac-project-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-project-800.jpg" srcset="assets/img/mac-project-560.jpg 560w, assets/img/mac-project-800.jpg 800w, assets/img/mac-project-1100.jpg 1100w, assets/img/mac-project-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="The Studio Cleanup project on the Mac: active, six of seventeen tasks done, in the Home area, day 18 of 54 on its progress bar, the next step Order shelf brackets, and its page with an outcome, a task and notes." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>A project.</b> Studio Cleanup, day eighteen of fifty-four. Six of seventeen done, and the next step pinned above the work.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-project-330.webp 330w, assets/img/phone-project-480.webp 480w, assets/img/phone-project-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-project-480.jpg" srcset="assets/img/phone-project-330.jpg 330w, assets/img/phone-project-480.jpg 480w, assets/img/phone-project-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="The project’s timeline on iPhone, week by week: tasks done in week 43, today marked in red, and the next phase, Shelving and storage." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Its timeline.</b> Laid along the weeks.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="wide">Of the hours</h3>
-  <p class="h3-lede wide">Your calendar sits beside your tasks, and Reminders come in too. With Coral Pro, the Planner lays the day out: drag a task onto the hour it will get done.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-planner-560.webp 560w, assets/img/mac-planner-800.webp 800w, assets/img/mac-planner-1100.webp 1100w, assets/img/mac-planner-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-planner-800.jpg" srcset="assets/img/mac-planner-560.jpg 560w, assets/img/mac-planner-800.jpg 800w, assets/img/mac-planner-1100.jpg 1100w, assets/img/mac-planner-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="The Planner on the Mac in dark mode, Thursday October 22: tasks waiting to be planned on the left, an all-day event, and the day’s hours with planned tasks, lunch with Priya and a pottery class." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>The Planner.</b> The Planner, by night. What’s still to plan waits on the left.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-planner-330.webp 330w, assets/img/phone-planner-480.webp 480w, assets/img/phone-planner-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-planner-480.jpg" srcset="assets/img/phone-planner-330.jpg 330w, assets/img/phone-planner-480.jpg 480w, assets/img/phone-planner-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="The Planner’s day on iPhone in dark mode, with the week strip above and the day’s planned tasks and events." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> The same day, pocket-sized.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="wide">Of habits</h3>
-  <p class="h3-lede wide">Daily, weekly or a few times a week, with streaks and history, or counted in amounts. On iPhone, a habit can count steps or other Apple Health readings toward its goal.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-habits-560.webp 560w, assets/img/mac-habits-800.webp 800w, assets/img/mac-habits-1100.webp 1100w, assets/img/mac-habits-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-habits-800.jpg" srcset="assets/img/mac-habits-560.jpg 560w, assets/img/mac-habits-800.jpg 800w, assets/img/mac-habits-1100.jpg 1100w, assets/img/mac-habits-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="The Habits page on the Mac for the week of October 19: today’s seven habits with their streaks, an overview of completion and streaks, every habit across the week, and insights naming the most consistent habit and the one that needs attention." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Habits.</b> Habits by the week, with streaks, history, and the one that needs attention.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-habits-330.webp 330w, assets/img/phone-habits-480.webp 480w, assets/img/phone-habits-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-habits-480.jpg" srcset="assets/img/phone-habits-330.jpg 330w, assets/img/phone-habits-480.jpg 480w, assets/img/phone-habits-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="Habits on iPhone: Read 20 pages at 12 of 20, Drink water at 5 of 8 glasses, each with a +1 button, among habits already kept today." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Amounts.</b> Counted in amounts: twelve pages of twenty, and +1 for the next.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="wide">Of views and boards</h3>
-  <p class="h3-lede wide">Coves gather what matters. A Find is a saved view over anything in Coral, as a table, cards or a list; a Current collects the lines you send it from any note. Favourites keep the places you open every day at hand, and the Overview is a board of cards you arrange yourself.</p>
-  <figure class="plate pl">
-    <div class="mat"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/img/coves-dark-800.webp 800w, assets/img/coves-dark-1100.webp 1100w, assets/img/coves-dark-1600.webp 1600w, assets/img/coves-dark-2200.webp 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px"><source media="(prefers-color-scheme: dark)" type="image/jpeg" srcset="assets/img/coves-dark-800.jpg 800w, assets/img/coves-dark-1100.jpg 1100w, assets/img/coves-dark-1600.jpg 1600w, assets/img/coves-dark-2200.jpg 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px"><source type="image/webp" srcset="assets/img/coves-800.webp 800w, assets/img/coves-1100.webp 1100w, assets/img/coves-1600.webp 1600w, assets/img/coves-2200.webp 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px"><img src="assets/img/coves-1100.jpg" srcset="assets/img/coves-800.jpg 800w, assets/img/coves-1100.jpg 1100w, assets/img/coves-1600.jpg 1600w, assets/img/coves-2200.jpg 2200w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px" width="1100" height="645" alt="Coves on the Mac: saved views of active projects, tasks waiting on others, habit streaks, goals in progress, areas, and files and media, each shown as a card." loading="lazy" decoding="async"></picture></div>
-    <figcaption><b>Coves.</b> Coves. The built-in ones are free; making your own is part of Coral Pro.</figcaption>
-  </figure>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-overview-560.webp 560w, assets/img/mac-overview-800.webp 800w, assets/img/mac-overview-1100.webp 1100w, assets/img/mac-overview-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-overview-800.jpg" srcset="assets/img/mac-overview-560.jpg 560w, assets/img/mac-overview-800.jpg 800w, assets/img/mac-overview-1100.jpg 1100w, assets/img/mac-overview-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="The Overview on the Mac: cards for the day’s hours, three top priorities, habits two of seven done, a daily review with four questions, and a quotation drifted back from the reading notes." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>The Overview.</b> The Overview: the day, three priorities, the habits, a daily review, and something you once wrote, drifted back.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-overview-330.webp 330w, assets/img/phone-overview-480.webp 480w, assets/img/phone-overview-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-overview-480.jpg" srcset="assets/img/phone-overview-330.jpg 330w, assets/img/phone-overview-480.jpg 480w, assets/img/phone-overview-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="The Overview on iPhone, with the day’s hours as a band, top priorities and habits." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> The board, folded to fit.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="wide">Of capture</h3>
-  <p class="h3-lede wide">On the Mac, press Control-Option-Space from any app. Save pages from Safari, share into Coral from other apps, and keep tasks and habits on your Home Screen.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-capture-560.webp 560w, assets/img/mac-capture-800.webp 800w, assets/img/mac-capture-1100.webp 1100w, assets/img/mac-capture-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-capture-800.jpg" srcset="assets/img/mac-capture-560.jpg 560w, assets/img/mac-capture-800.jpg 800w, assets/img/mac-capture-1100.jpg 1100w, assets/img/mac-capture-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="Quick Capture open over Today on the Mac, a task typed as Call the framer 3pm and read back as Today at 3:00 PM, ready to place in Today, Tomorrow or the Inbox." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Quick Capture.</b> Type a time, and the task is placed on your day.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-capture-330.webp 330w, assets/img/phone-capture-480.webp 480w, assets/img/phone-capture-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-capture-480.jpg" srcset="assets/img/phone-capture-330.jpg 330w, assets/img/phone-capture-480.jpg 480w, assets/img/phone-capture-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="Quick Capture on iPhone with the keyboard up, the task Call the framer about the prints 3pm read back as Today at 3:00 PM." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> And on the phone.</figcaption>
-    </figure>
-  </div>
-  <div class="widget-row wide">
-    <figure class="plate">
-      <div class="mat"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="assets/img/widget-dark-218.webp 218w, assets/img/widget-dark-436.webp 436w" sizes="218px"><source media="(prefers-color-scheme: dark)" type="image/jpeg" srcset="assets/img/widget-dark-218.jpg 218w, assets/img/widget-dark-436.jpg 436w" sizes="218px"><source type="image/webp" srcset="assets/img/widget-218.webp 218w, assets/img/widget-436.webp 436w" sizes="218px"><img src="assets/img/widget-436.jpg" srcset="assets/img/widget-218.jpg 218w, assets/img/widget-436.jpg 436w" sizes="218px" width="436" height="436" alt="The Tasks widget showing today’s tasks: Call the bank, Renew passport photos checked off, and Draft the brief." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Widgets.</b> The Tasks widget.</figcaption>
-    </figure>
-    <p>Check a task off right on the Home Screen. Today, Habits, Projects and Areas have widgets too, and a Control Center control opens Coral ready to capture.</p>
-  </div>
-
-  <h3 class="wide">Of the reef</h3>
-  <p class="h3-lede wide">With Coral Pro, the Reef maps how it fits: the areas of a life, the goals in each, and the projects, habits and tasks that serve them.</p>
-  <div class="spread pair pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/mac-reef-560.webp 560w, assets/img/mac-reef-800.webp 800w, assets/img/mac-reef-1100.webp 1100w, assets/img/mac-reef-1600.webp 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px"><img src="assets/img/mac-reef-800.jpg" srcset="assets/img/mac-reef-560.jpg 560w, assets/img/mac-reef-800.jpg 800w, assets/img/mac-reef-1100.jpg 1100w, assets/img/mac-reef-1600.jpg 1600w" sizes="(max-width: 960px) calc(100vw - 56px), 800px" width="800" height="500" alt="The Reef on the Mac: Your life at the top, three areas, Health, Home and Work, each with its goal, the projects and habits under it, and its open tasks; a slider along October sits above." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>The Reef.</b> The Reef. Three areas, a goal in each, and what serves it.</figcaption>
-    </figure>
-    <figure class="plate phone">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/phone-reef-330.webp 330w, assets/img/phone-reef-480.webp 480w, assets/img/phone-reef-660.webp 660w" sizes="(max-width: 960px) 280px, 240px"><img src="assets/img/phone-reef-480.jpg" srcset="assets/img/phone-reef-330.jpg 330w, assets/img/phone-reef-480.jpg 480w, assets/img/phone-reef-660.jpg 660w" sizes="(max-width: 960px) 280px, 240px" width="480" height="1043" alt="The Reef on iPhone, the same tree down one spine, starting with Health." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>On iPhone.</b> Down one spine.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= Part III. Colour ================= -->
-<section class="part leaf" id="colour" aria-labelledby="colour-h">
-  <div class="part-head"><span class="sc">In colour</span></div>
-  <h2 id="colour-h">In colour</h2>
-  <div><p class="first">Light or dark, a built-in theme or one of your own, a backdrop behind a note. Coral takes on the colour you give it.</p></div>
-  <figure class="plate pl">
-    <div class="mat"><picture><source type="image/webp" srcset="assets/img/themes-700.webp 700w, assets/img/themes-1100.webp 1100w, assets/img/themes-1400.webp 1400w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px"><img src="assets/img/themes-1100.jpg" srcset="assets/img/themes-700.jpg 700w, assets/img/themes-1100.jpg 1100w, assets/img/themes-1400.jpg 1400w" sizes="(max-width: 960px) calc(100vw - 56px), 1040px" width="1100" height="258" alt="The Themes setting: Release Room, Coral, Paper, Quiet Reef and Sunlit Sand, each shown as a swatch, and a New theme button." loading="lazy" decoding="async"></picture></div>
-    <figcaption><b>Themes.</b> The built-in themes, and room for one of your own making.</figcaption>
-  </figure>
-  <div class="spread two pl">
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/week-paper-560.webp 560w, assets/img/week-paper-800.webp 800w, assets/img/week-paper-1100.webp 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px"><img src="assets/img/week-paper-800.jpg" srcset="assets/img/week-paper-560.jpg 560w, assets/img/week-paper-800.jpg 800w, assets/img/week-paper-1100.jpg 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px" width="800" height="601" alt="The Planner’s week of October 12 in a light theme: morning walks across the top, a family’s games, classes and dinners through the evenings." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Paper.</b> A family’s week, in Paper.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/week-lagoon-560.webp 560w, assets/img/week-lagoon-800.webp 800w, assets/img/week-lagoon-1100.webp 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px"><img src="assets/img/week-lagoon-800.jpg" srcset="assets/img/week-lagoon-560.jpg 560w, assets/img/week-lagoon-800.jpg 800w, assets/img/week-lagoon-1100.jpg 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px" width="800" height="601" alt="The same week in a dark theme." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>After dark.</b> The same week, by lamplight.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/note-rose-560.webp 560w, assets/img/note-rose-800.webp 800w, assets/img/note-rose-1100.webp 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px"><img src="assets/img/note-rose-800.jpg" srcset="assets/img/note-rose-560.jpg 560w, assets/img/note-rose-800.jpg 800w, assets/img/note-rose-1100.jpg 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px" width="800" height="574" alt="A note titled Focus is a superpower on a rose page over a teal backdrop, with a banner, a paragraph, two tasks for the week and a quotation." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Backdrops.</b> A note set on a backdrop.</figcaption>
-    </figure>
-    <figure class="plate">
-      <div class="mat"><picture><source type="image/webp" srcset="assets/img/note-rose-dark-560.webp 560w, assets/img/note-rose-dark-800.webp 800w, assets/img/note-rose-dark-1100.webp 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px"><img src="assets/img/note-rose-dark-800.jpg" srcset="assets/img/note-rose-dark-560.jpg 560w, assets/img/note-rose-dark-800.jpg 800w, assets/img/note-rose-dark-1100.jpg 1100w" sizes="(max-width: 560px) calc(100vw - 56px), (max-width: 960px) 45vw, 510px" width="800" height="574" alt="The same note in dark mode, the page dark over the same backdrop." loading="lazy" decoding="async"></picture></div>
-      <figcaption><b>Dark.</b> The same note, after dark.</figcaption>
-    </figure>
-  </div>
-  <p class="small-note wide">Every theme beyond Coral’s own, your own themes, backgrounds and page pictures are part of Coral Pro; light and dark are for everyone.</p>
-</section>
-
-<!-- ================= Part IV. Private ================= -->
-<section class="part leaf" id="private" aria-labelledby="private-h">
-  <div class="part-head"><span class="sc">Kept to yourself</span></div>
-  <h2 id="private-h">Kept to yourself</h2>
-  <div>
-    <p class="first">Your library lives on your devices, protected by the device’s own encryption. There is no account to make, no analytics, nothing tracked, and no Coral server for anything to be sent to.</p>
-    <p>Mac and iPhone sync through your own private iCloud, free, and what you write travels encrypted. Turn on Apple’s Advanced Data Protection and it’s end-to-end encrypted, so only your own devices hold the keys.</p>
-  </div>
-  <div class="margin-stack">
-    <div class="margin"><span class="date">Of backups</span>Make an encrypted backup of the whole library, pictures and files included, whenever you like.</div>
-    <div class="margin"><span class="date">Of the weather</span>Off until you turn it on. The <a href="privacy.html">privacy policy</a> says what it, and every other outside service, receives.</div>
-  </div>
-
-  <figure class="plate pl engraving">
-    <div class="mat">
-      <svg viewBox="0 0 960 470" role="img" aria-labelledby="fig1t">
-        <title id="fig1t">Diagram: your Mac and your iPhone each hold the library. They sync through your own private iCloud, your notes encrypted on the way. In the middle, where a Coral server would be, there is nothing.</title>
-        <defs>
-          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--hatch)" stroke-width="1.4"/></pattern>
-          <pattern id="hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--hatch)" stroke-width="1"/></pattern>
-        </defs>
-        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-          <rect x="60" y="250" width="230" height="146" rx="10"/>
-          <rect x="74" y="263" width="202" height="120" rx="3" fill="url(#hatch)"/>
-          <path d="M30 406 h290 l-18 18 h-254 z"/>
-          <rect x="740" y="236" width="104" height="196" rx="20"/>
-          <rect x="750" y="252" width="84" height="164" rx="12" fill="url(#hatch)"/>
-          <path transform="translate(0 26)" d="M392 150 c-34 0 -48 -42 -16 -58 c-6 -40 50 -58 72 -28 c18 -38 86 -34 94 10 c38 -4 52 50 14 76 z" fill="url(#hatch2)"/>
-        </g>
-        <g stroke="currentColor" stroke-width="1.2" fill="var(--mat)">
-          <rect x="134" y="292" width="18" height="62"/><rect x="154" y="286" width="16" height="68"/><rect x="172" y="296" width="20" height="58"/><rect x="194" y="290" width="14" height="64" transform="rotate(8 201 322)"/>
-          <rect x="770" y="300" width="12" height="50"/><rect x="784" y="296" width="12" height="54"/><rect x="798" y="304" width="14" height="46"/>
-        </g>
-        <g fill="none" stroke-width="1.6">
-          <path id="p1" d="M260 245 C 300 180, 340 166, 380 158" stroke="var(--teal)"/>
-          <path id="p2" d="M560 158 C 640 166, 700 186, 760 230" stroke="var(--teal)"/>
-          <path d="M268 252 C 312 192, 352 178, 386 172" stroke="var(--teal)" stroke-dasharray="2 5"/>
-          <path d="M556 172 C 632 180, 688 200, 748 240" stroke="var(--teal)" stroke-dasharray="2 5"/>
-        </g>
-        <text class="ct"><textPath href="#p1" startOffset="8%">e3a1·9f0c·77b2·d41e·0aa9·5c7e</textPath></text>
-        <text class="ct"><textPath href="#p2" startOffset="12%">b80d·2e6f·c913·4a57·ee02·6b1d</textPath></text>
-        <g stroke="currentColor" fill="none" stroke-width="1.2">
-          <rect x="420" y="318" width="120" height="84" rx="4" stroke-dasharray="4 4" opacity="0.55"/>
-          <line x1="412" y1="410" x2="548" y2="310" stroke="var(--coral)" stroke-width="1.6"/>
-        </g>
-        <text class="lbl" x="175" y="452" text-anchor="middle">Your Mac. The library lives here.</text>
-        <text class="lbl" x="792" y="458" text-anchor="middle">Your iPhone. And here.</text>
-        <text class="lbl" x="470" y="30" text-anchor="middle">Your own private iCloud</text>
-        <text class="cap" x="480" y="432" text-anchor="middle">A Coral server</text>
-        <text class="lbl red" x="480" y="452" text-anchor="middle">there isn’t one</text>
-        <text class="cap" x="610" y="128">encrypted on the way</text>
-      </svg>
-    </div>
-    <figcaption><b>What stays private.</b> Where your words go. The library lives on each device. It travels between them through your own iCloud, your notes encrypted on the way, and end-to-end encrypted if you turn on Advanced Data Protection. The box in the middle is empty because there is nothing there.</figcaption>
-  </figure>
-
-  <dl class="ledger wide">
-    <div><dt><i style="background:var(--teal)"></i>Encrypted fields</dt><dd>Note titles and text, with every task in them; saved views (coves); note properties; the amounts you log for a habit; an area’s weekly intention. Coral can’t read them. Under Apple’s standard protection, Apple holds the keys and can help you recover them. Turn on Advanced Data Protection and they’re end-to-end encrypted: only your own devices hold the keys, and Apple can neither read nor recover them.</dd></div>
-    <div><dt><i style="background:var(--coral)"></i>Sealed before upload</dt><dd>Pictures and files you add to notes, with AES-256-GCM. Their keys and file names travel inside the encrypted fields, so they get the same protection.</dd></div>
-    <div><dt><i style="background:var(--ink-3)"></i>iCloud’s standard encryption</dt><dd>The names of projects, areas, folders, habits, goals and Currents, whether you kept a habit on a given day, and a note’s own details, such as its folder and dates. The <a href="privacy.html">privacy policy</a> lists them all.</dd></div>
-    <div><dt><i style="background:transparent;border:1.5px solid var(--ink-3)"></i>On your devices</dt><dd>The library, protected by the device’s own encryption.</dd></div>
-    <div><dt><i style="background:transparent;border:1.5px solid var(--coral)"></i>Nowhere else</dt><dd>There is no Coral server, no account, no analytics and no tracking.</dd></div>
-  </dl>
-</section>
-
-<!-- ================= Part V. Price ================= -->
-<section class="part leaf" id="price" aria-labelledby="price-h">
-  <div class="part-head"><span class="sc">Price</span></div>
-  <h2 id="price-h">Of the price</h2>
-  <div class="wide">
-    <table class="compare">
-      <caption class="vh">What Coral and Coral Pro include</caption>
-      <thead><tr><td></td><th scope="col">Coral</th><th scope="col" class="pro">Coral Pro</th></tr></thead>
-      <tbody>
-        <tr class="grp"><th scope="rowgroup" colspan="3">Everything you write and plan</th></tr>
-        <tr><th scope="row">Today and Journals<span class="note">A page for every day, week, month, quarter and year</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Notes<span class="note">Tables, code, pictures, tags, properties and search</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Tasks<span class="note">Dates, deadlines, repeats, priorities and a time of day</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Projects and areas</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Habits<span class="note">Streaks, amounts, and Apple Health on iPhone</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Your calendar and Reminders</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Built-in coves<span class="note">Inbox, Upcoming, Waiting on others, Someday</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Plan your year, and your year in review</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Quick Capture, Safari, the share sheet and widgets</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Sync between Mac and iPhone<span class="note">Through your own private iCloud</span></th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Encrypted backups, import and export</th><td class="y"><span aria-hidden="true">✓</span><span class="vh">Included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr class="grp"><th scope="rowgroup" colspan="3">Goals</th></tr>
-        <tr><th scope="row">Goals<span class="note">Each with a picture, on your year’s board</span></th><td class="t">3 goals</td><td class="t pro">Unlimited</td></tr>
-        <tr class="grp"><th scope="rowgroup" colspan="3">Pro tools</th></tr>
-        <tr><th scope="row">The Planner<span class="note">Drag tasks and events onto the hours of your day or week</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">The Reef<span class="note">See how your areas, goals and next steps connect</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Your Overview<span class="note">Move, resize, add and remove cards</span></th><td class="t">Set layout</td><td class="t pro">Arrange it</td></tr>
-        <tr><th scope="row">Coves of your own<span class="note">Saved views over anything, and Currents that collect lines</span></th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-        <tr><th scope="row">Themes</th><td class="t">Coral theme</td><td class="t pro">All, and your own</td></tr>
-        <tr><th scope="row">Backgrounds and page pictures</th><td class="n"><span aria-hidden="true">–</span><span class="vh">Not included</span></td><td class="y pro"><span aria-hidden="true">✓</span><span class="vh">Included</span></td></tr>
-      </tbody>
-    </table>
-    <div class="price-foot">
-      <p><strong>Coral Pro: $6.99 a month, or $49.99 a year.</strong> New subscribers try it free for 14 days. Prices in US dollars; they vary by country.</p>
-      <p><strong>A simple subscription.</strong> Pro features stay on while you subscribe and stop when your subscription ends. Cancel any time. Your notes and tasks are always yours, with or without Pro.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= Colophon ================= -->
-<section class="colophon leaf" id="download" aria-labelledby="colophon-h">
-  <div>
-    <div class="orn" aria-hidden="true">· · ·</div>
-    <h2 id="colophon-h">About this page</h2>
-    <p>Set in New York and SF Pro, the two faces Coral uses for its own pages. The pictures are taken from Coral 1.0, filled with an invented October; the privacy drawing is drawn by hand.</p>
-    <p>Coral is made with <span role="img" aria-label="love">❤️</span> by Mark Salam. Questions and ideas go to <a href="mailto:support@getcoralapp.com">support@getcoralapp.com</a>, where the person who built it reads them.</p>
-    <div class="stores" data-stores>
-      <span class="store soon">Coming soon to the App Store</span>
-    </div>
-  </div>
-</section>
-
 </main>
-
-<footer class="leaf">
-  <div class="badges">
-    <a href="https://ipip.fyi/apps/coral?ref=badge"><img src="https://ipip.fyi/badge/coral.svg?theme=dark" alt="Coral on iPip" width="220" height="56"></a>
-  </div>
-  <div class="inner">
-    <a href="help/">Help</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="mailto:support@getcoralapp.com">Support</a>
-    <span class="end">© 2026 Mark Salam</span>
-  </div>
-</footer>
-
-<script>
-/* ---- Store buttons. Flip RELEASED to true on launch day. ---- */
-const RELEASED = true;
-const STORE_URL = "https://apps.apple.com/app/id6760260509";
-
-(function () {
-  if (!RELEASED) return;
-  var html =
-    '<a class="store" href="' + STORE_URL + '">Download on the App Store</a>' +
-    '<a class="store" href="' + STORE_URL + '">Download on the Mac App Store</a>';
-  document.querySelectorAll("[data-stores]").forEach(function (el) {
-    var terms = el.querySelector(".terms");
-    el.innerHTML = html;
-    if (terms) el.appendChild(terms);
-  });
-})();
-</script>
+<svg class="reefbed" aria-hidden="true" viewBox="0 0 1280 220" preserveAspectRatio="none"><path d="M0 170 C 200 140 330 190 520 165 S 900 140 1080 170 S 1240 160 1280 165 V220 H0Z" fill="#0a1a1c"/><g fill="none" stroke="#ff6a4d" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M180 170 V110 M180 140 L150 100 M180 125 L210 85 M150 100 L140 70 M210 85 L230 60"/><path d="M1040 172 V100 M1040 140 L1005 105 M1040 120 L1075 80 M1005 105 L995 75 M1075 80 L1090 50"/></g><g fill="none" stroke="#9fe3d6" stroke-width="5" stroke-linecap="round" opacity=".35"><path d="M620 168 C 610 130 640 120 625 90 M650 168 C 665 135 640 115 660 85"/></g></svg>
+<footer><div class="wrap"><a href="https://ipip.fyi/apps/coral?ref=badge"><img src="https://ipip.fyi/badge/coral.svg?theme=dark" alt="Coral on iPip" width="220" height="56" loading="lazy"></a>
+<nav aria-label="Footer"><a href="help/">Help</a><a href="pricing.html">Pricing</a><a href="privacy.html">Privacy</a><a href="mailto:support@getcoralapp.com">Support</a></nav><span>© 2026 Mark Salam</span></div></footer>
+</div>
+<script src="assets/dive.js" defer></script>
 </body>
 </html>
