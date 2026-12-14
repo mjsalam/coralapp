@@ -2,7 +2,10 @@
 :root{
   --coral:#ff6a4d; --coral-ink:#1a0b07; --sea:#9fe3d6; --ink:#eaf6f3; --muted:#a3c2bc; --foam:#e3f4f1;
   --line:rgba(159,227,214,.14); --panel:rgba(2,12,15,.5);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+  /* The app's default Coral theme: Iowan Old Style titles, Avenir Next for everything else (both ship
+     on every Mac and iPhone; elsewhere the nearest system faces). */
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
   --wrap:1160px;
 }
@@ -218,3 +221,21 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 @media (max-width:900px){.herophone{width:130px;right:24px;bottom:-30px}}
 @media (max-width:600px){.herophone{display:none}}
 @media (prefers-reduced-motion:reduce){.herophone{animation:none}}
+
+/* ---- Typography from the app's default theme (2026-12-14) ---- */
+.hero h1,.depth h2,.sec-head h2,.seabed h2,.explain h3,.pp h1{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+.hero h1{font-size:clamp(50px,8.4vw,108px);line-height:1}
+.depth h2,.sec-head h2{font-size:clamp(38px,4.4vw,54px);line-height:1.04}
+.seabed h2{font-size:clamp(40px,5.2vw,66px);line-height:1.02}
+.explain h3{font-size:clamp(28px,3.2vw,38px);line-height:1.1}
+.pp h1{font-size:clamp(44px,6vw,78px);line-height:1}
+.hero h1 em{font-style:italic}
+.kicker,.card h3,.compare tbody th[scope=colgroup],.theme figcaption,.levels button small{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.brand{font-family:var(--display);font-weight:400;font-size:24px}
+.compare .price,.mini b,.card li b,.levels button span{font-family:var(--display);font-weight:400}
+.compare .price{font-size:32px}
+.levels button span{font-size:21px}
+.mini b{font-size:20px}
+.card li b{font-size:17px}
+.btn{font-weight:600}
+body{font-weight:400}
