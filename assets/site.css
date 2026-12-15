@@ -239,3 +239,12 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .card li b{font-size:17px}
 .btn{font-weight:600}
 body{font-weight:400}
+
+/* the tour video (2026-12-14) */
+.btn .len{font-weight:400;color:var(--muted);font-size:14px}
+dialog.tour{width:min(1100px,94vw);max-width:none;padding:0;border:0;border-radius:18px;background:#04161a;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:visible}
+dialog.tour::backdrop{background:rgba(2,14,17,.82);backdrop-filter:blur(6px)}
+dialog.tour video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px 18px 0 0;background:#04161a}
+.tour-cap{margin:0;padding:12px 18px 16px;font-size:14px;color:var(--muted)}
+.tour-close{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(159,227,214,.35);background:#0a2a30;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:1}
+@media (max-width:640px){.tour-close{top:-48px;right:0}}

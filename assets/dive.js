@@ -140,3 +140,14 @@
     }
   }
 })();
+
+// The tour video: a dialog that plays on open and stops on close.
+(function () {
+  var d = document.getElementById("tour"), open = document.getElementById("tour-open");
+  if (!d || !open || typeof d.showModal !== "function") { if (open) open.hidden = !d; return; }
+  var v = document.getElementById("tour-video");
+  open.addEventListener("click", function () { d.showModal(); var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+  document.getElementById("tour-close").addEventListener("click", function () { d.close(); });
+  d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  d.addEventListener("close", function () { v.pause(); open.focus(); });
+})();
