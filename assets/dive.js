@@ -99,8 +99,8 @@
 
   /* ---------- Roadmap votes ----------
      VOTE_API is the vote counter's address (counts only: no accounts, no cookies, nothing about you).
-     Empty until it is deployed: the buttons stay off and the card says so. */
-  var VOTE_API = "";
+     Empty would turn the buttons off and say voting opens soon. */
+  var VOTE_API = "https://coral-votes.mark-salam.workers.dev";
   var box = document.querySelector(".card.vote");
   if (box) {
     var status = box.querySelector(".status");
