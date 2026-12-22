@@ -139,6 +139,34 @@
       paint(null);
     }
   }
+
+  /* ---------- Something missing? ----------
+     A written idea goes to the same counter: the words and the day, nothing about who sent it.
+     Without JavaScript, or a counter, the email link above it stays. */
+  var form = document.getElementById("suggest");
+  if (form && VOTE_API && window.fetch) {
+    var mail = document.getElementById("suggest-mail"), text = document.getElementById("suggest-text");
+    var trap = document.getElementById("suggest-website"), said = document.getElementById("suggest-said");
+    var send = form.querySelector("button"), busy = false;
+    mail.hidden = true; form.hidden = false;
+    function say(words, bad) { said.textContent = words; said.classList.toggle("bad", !!bad); }
+    text.addEventListener("input", function () { say(""); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var words = text.value.trim();
+      if (busy) return;
+      if (words.length < 4) { say("Write a few words first.", true); text.focus(); return; }
+      busy = true; send.disabled = true; say("Sending…");
+      fetch(VOTE_API + "/idea", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: words, website: trap.value }) })
+        .then(function (r) {
+          if (r.ok) { text.value = ""; say("Thank you. We read every one."); }
+          else if (r.status === 429) say("That’s all we can take today. Please try again tomorrow.", true);
+          else say("That didn’t send. Please try again, or email us.", true);
+        })
+        .catch(function () { say("That didn’t send. Check your connection and try again.", true); })
+        .then(function () { busy = false; send.disabled = false; });
+    });
+  }
 })();
 
 // The tour video: a dialog that plays on open and stops on close.

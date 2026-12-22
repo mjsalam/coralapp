@@ -142,6 +142,19 @@ img{max-width:100%;height:auto;display:block}
 .ideas button .lbl{font-size:11px;font-weight:700;margin-top:4px}
 .ideas button[aria-pressed="true"]{background:var(--coral);color:var(--coral-ink);border-color:var(--coral)}
 .ideas button[disabled]{opacity:.5;cursor:default}
+.suggest{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+.suggest form{position:relative}
+.suggest label{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.suggest .row{display:flex;gap:12px;align-items:stretch}
+.suggest textarea{flex:1;min-width:0;min-height:62px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(159,227,214,.35);background:rgba(2,12,15,.45);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.suggest textarea::placeholder{color:var(--muted);opacity:1}
+.suggest textarea:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.suggest .btn[disabled]{opacity:.6;cursor:default}
+.suggest input[name="website"]{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.suggest .sub{margin-bottom:0}
+.suggest .said{min-height:1.4em;margin:8px 0 0;font-size:15px;color:var(--sea)}
+.suggest .said.bad{color:var(--coral)}
+@media (max-width:600px){.suggest .row{flex-direction:column}}
 
 /* seabed: privacy + pricing */
 .seabed{text-align:center;align-items:center;padding-bottom:40px}
